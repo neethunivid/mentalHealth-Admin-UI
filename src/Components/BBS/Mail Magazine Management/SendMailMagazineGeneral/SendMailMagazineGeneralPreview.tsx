@@ -114,7 +114,7 @@ const SendMailGeneralPreview = () => {
               <Grid xs={2}></Grid>
               <Grid xs={6}>
                 <span className="black">{memberData?.sendmailgeneral?.type == "PC" ? `★メール内容(PC)` : `★メール内容(携帯）`}</span>
-                <Grid className="black"> <span >{formattedData}</span>
+                <Grid className="black"> <span style={{ whiteSpace: 'pre-wrap' }}>{formattedData}</span>
                   {/* <span className="black">{mailcontent?.text}</span> */}
                 </Grid>
               </Grid>

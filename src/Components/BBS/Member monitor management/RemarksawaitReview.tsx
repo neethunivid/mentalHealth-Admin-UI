@@ -136,8 +136,8 @@ const Remarksawait_review = () => {
             handleClick={() => naviagteHandle("blackmail")}
           />
           <Remark_await_review_CountComp
-            btn_name="その他の部屋へ"
-            label={"D. その他の部屋"}
+            btn_name="うつ他の部屋へ"
+            label={"D. うつ他の部屋"}
             reviewCountData={reviewCountData?.other}
             handleClick={() => naviagteHandle("other")}
           />

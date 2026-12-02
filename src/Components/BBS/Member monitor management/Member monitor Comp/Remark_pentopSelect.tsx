@@ -35,7 +35,7 @@ const Remark_pentopSelect = ({ handleClick, reviewButton }: any) => {
         className={reviewButton == "other" ? "red_font_2" : "navtxt"}
         onClick={() => handleClick("other")}
       >
-        その他
+        うつ他の部屋
       </a>
       <span className="blacktxt">｜E.</span>
       <a
