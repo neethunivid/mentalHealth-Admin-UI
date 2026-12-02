@@ -73,13 +73,13 @@ const RegCheckBox = ({
                 {...field}
                 checked={field.value}
                 type="checkbox"
-                value="D.その他"
+                value="D. うつ他の部屋"
               // {...register("checkboxGroup")}
               ></input>
             )}
           />
 
-          <label className="verdana"> D.その他</label>
+          <label className="verdana"> D. うつ他の部屋</label>
         </Grid>
       </Grid>
       <Grid container item xs={12}>

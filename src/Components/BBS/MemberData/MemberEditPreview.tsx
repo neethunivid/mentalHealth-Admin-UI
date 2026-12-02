@@ -349,9 +349,19 @@ const MemberEditPreview = () => {
                                         <input id="preview-change-date" type="date" className="bdr_text3" value={formatDate(changeDate)} max={`${new Date().getFullYear()}-12-31`} onChange={(event) => dispatch(setMemberReg("Memberdata_by_id", { ...memberData, change_date: event.target.value }))} />
                                     </Grid>
                                 </Grid>
-                                <PreviewRightRow
-                                    title="・理由"
-                                    value={memberData?.changeCause} />
+                                <Grid className="content-row">
+                                    <Grid className="black" item xs={3} paddingBottom={0.5}>
+                                        <label>・理由</label>
+                                    </Grid>
+                                    <Grid item xs={9}>
+                                        <input
+                                            type="text"
+                                            className="bdr_text3"
+                                            value={memberData?.changeCause ?? ""}
+                                            onChange={(e) => dispatch(setMemberReg("Memberdata_by_id", { ...memberData, changeCause: e.target.value }))}
+                                        />
+                                    </Grid>
+                                </Grid>
                                 {/* <PreviewRightRow
                                     title="・発言内容"
                                     value={memberData?.statement_text} /> */}
