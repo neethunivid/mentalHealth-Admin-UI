@@ -51,6 +51,7 @@ const NGword = () => {
         {}
       );
       if (apiData?.data) {
+        alert('削除されました');
         window.location.reload()
       }
     } catch (e) {
