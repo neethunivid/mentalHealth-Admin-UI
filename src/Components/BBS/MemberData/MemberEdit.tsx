@@ -582,36 +582,37 @@ const MemberEdit = () => {
                                 />
                                 <Grid className="hr"></Grid>
                                 <EditInputField
-                                    error={errors.name}
-                                    firstrowHeading="・名前（漢字）姓"
-                                    control={control}
-                                    name="name"
-                                    defaultValue={memberData ? memberData.name : apiMemberdata?.member?.name}
-                                />
-                                <Grid className="hr"></Grid>
-                                <EditInputField
                                     error={errors.name2}
-                                    firstrowHeading="・名前（漢字） 名"
+                                    firstrowHeading="・名前 (漢字)   性"
                                     control={control}
                                     name="name2"
                                     defaultValue={memberData ? memberData.name2 : apiMemberdata?.member?.name2}
                                 />
                                 <Grid className="hr"></Grid>
                                 <EditInputField
-                                    error={errors.namek}
-                                    firstrowHeading="・ふりがな 姓"
+                                    error={errors.name}
+                                    firstrowHeading="・名前 (漢字）名"
                                     control={control}
-                                    name="namek"
-                                    defaultValue={memberData ? memberData.namek : apiMemberdata?.member?.namek}
+                                    name="name"
+                                    defaultValue={memberData ? memberData.name : apiMemberdata?.member?.name}
                                 />
                                 <Grid className="hr"></Grid>
                                 <EditInputField
                                     error={errors.namek2}
-                                    firstrowHeading="・ふりがな 名"
+                                    firstrowHeading="・ふりがな性"
                                     control={control}
                                     name="namek2"
                                     defaultValue={memberData ? memberData.namek2 : apiMemberdata?.member?.namek2}
                                 />
+                                <Grid className="hr"></Grid>
+                                <EditInputField
+                                    error={errors.namek}
+                                    firstrowHeading="・ふりがな名"
+                                    control={control}
+                                    name="namek"
+                                    defaultValue={memberData ? memberData.namek : apiMemberdata?.member?.namek}
+                                />
+
                                 <Grid className="hr"></Grid>
                                 <EditInputField
                                     //handleSubmit={memberIdCheck}
