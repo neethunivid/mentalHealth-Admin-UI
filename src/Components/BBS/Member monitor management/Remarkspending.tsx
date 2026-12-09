@@ -88,136 +88,96 @@ const Remarkspending_review = () => {
 
   //this function for pagination
 
+  const getFollowUpTitle = (reviewItem: any) => {
+    const member = reviewItem?.member;
+    if (!member) return "";
+
+    const remarksList: any[] = Array.isArray(reviewItem?.remarks)
+      ? reviewItem.remarks
+      : [];
+    const stripRePrefix = (t: string) => t.replace(/^Re-\d+(?:-\d+)*\s*/, "");
+
+    if (remarksList.length === 0) {
+      return `Re-1 ${stripRePrefix(member.title ?? "")}`;
+    }
+
+    let root = remarksList[0];
+    for (const item of remarksList) {
+      if (item.rid < root.rid) {
+        root = item;
+      }
+    }
+
+    const baseTitle = stripRePrefix(root?.title ?? member.title ?? "");
+
+    const getChildren = (parentRid: number) =>
+      remarksList
+        .filter((item) => item.rid !== root.rid && item.parent_id === parentRid)
+        .sort((a, b) => a.rid - b.rid);
+
+    const findPath = (targetRid: number): number[] | null => {
+      if (targetRid === root.rid) return [];
+      const visited = new Set<number>();
+      const path: number[] = [];
+      let current = remarksList.find((item) => item.rid === targetRid);
+      while (current && current.rid !== root.rid && !visited.has(current.rid)) {
+        visited.add(current.rid);
+        const parentRid = current.parent_id;
+        const siblings = getChildren(parentRid);
+        const idx = siblings.findIndex((s) => s.rid === current.rid);
+        if (idx === -1) return null;
+        path.unshift(idx + 1);
+        if (parentRid === root.rid || parentRid === 0) {
+          return path;
+        }
+        current = remarksList.find((item) => item.rid === parentRid);
+      }
+      return null;
+    };
+
+    const memberPath = findPath(member.rid);
+    if (memberPath !== null) {
+      const nextChildNum = getChildren(member.rid).length + 1;
+      return `Re-${[...memberPath, nextChildNum].join("-")} ${baseTitle}`;
+    }
+
+    const match = (member.title ?? "").match(/^(Re-\d+(?:-\d+)*)\s*(.*)$/);
+    if (match) {
+      return `${match[1]}-1 ${match[2]}`;
+    }
+    return `Re-1 ${stripRePrefix(member.title ?? "")}`;
+  };
+
   const totalpageSetting = () => {
     let data;
     let count;
-    let remarkCount1;
+
+    setValue("review_title", getFollowUpTitle(reviewData?.data[currentPage - 1]));
+    setValue("st_hr", formatedHr);
+    setValue("st_min", formatedMin);
+
     //counts set for data variable
     if (reviewButton == "normal") {
-      if (reviewData?.data[currentPage - 1]?.remarks == null) {
-        remarkCount1 = 1;
-      } else {
-        remarkCount1 = reviewData?.data[currentPage - 1]?.remarks.length;
-      }
-
-      setValue(
-        "review_title",
-        `${reviewData?.data[currentPage - 1]?.member.title}`
-        // `Re${remarkCount1+1 ?? 1}${" "}${
-        //   reviewData?.data[currentPage - 1]?.member.title
-        // }`
-      );
-      setValue("st_hr", formatedHr);
-      setValue("st_min", formatedMin);
       count = reviewCountData?.normal;
       data = stateFromPreviousScreen.counts.normal;
     } else if (reviewButton == "anxiety") {
-      if (reviewData?.data[currentPage - 1]?.remarks == null) {
-        remarkCount1 = 1;
-      } else {
-        remarkCount1 = reviewData?.data[currentPage - 1]?.remarks.length;
-      }
-      setValue(
-        "review_title",
-        `${reviewData?.data[currentPage - 1]?.member.title}`
-        // `Re${remarkCount1+1 ?? 1}${" "}${
-        //   reviewData?.data[currentPage - 1]?.member.title
-        // }`
-      );
-      setValue("st_hr", formatedHr);
-      setValue("st_min", formatedMin);
       count = reviewCountData?.anxiety;
       data = stateFromPreviousScreen.counts.anxiety;
     } else if (reviewButton == "blackmail") {
-      if (reviewData?.data[currentPage - 1]?.remarks == null) {
-        remarkCount1 = 1;
-      } else {
-        remarkCount1 = reviewData?.data[currentPage - 1]?.remarks.length;
-      }
-      setValue("review_title", reviewData?.data[currentPage - 1]?.member.title);
-      setValue(
-        "review_title",
-        `${reviewData?.data[currentPage - 1]?.member.title}`
-        // `Re${remarkCount1+1 ?? 1}${" "}${
-        //   reviewData?.data[currentPage - 1]?.member.title
-        // }`
-      );
-      setValue("st_hr", formatedHr);
-      setValue("st_min", formatedMin);
       count = reviewCountData?.blackmail;
       data = stateFromPreviousScreen.counts.blackmail;
     } else if (reviewButton == "other") {
-      if (reviewData?.data[currentPage - 1]?.remarks == null) {
-        remarkCount1 = 1;
-      } else {
-        remarkCount1 = reviewData?.data[currentPage - 1]?.remarks.length;
-      }
-
-      setValue(
-        "review_title",
-        `${reviewData?.data[currentPage - 1]?.member.title}`
-        // `Re${remarkCount1+1 ?? 1}${" "}${
-        //   reviewData?.data[currentPage - 1]?.member.title
-        // }`
-      );
-      setValue("st_hr", formatedHr);
-      setValue("st_min", formatedMin);
       count = reviewCountData?.other;
       data = stateFromPreviousScreen.counts.other;
     } else if (reviewButton == "growingup") {
-      if (reviewData?.data[currentPage - 1]?.remarks == null) {
-        remarkCount1 = 1;
-      } else {
-        remarkCount1 = reviewData?.data[currentPage - 1]?.remarks.length;
-      }
-
-      setValue(
-        "review_title",
-        `${reviewData?.data[currentPage - 1]?.member.title}`
-        // `Re${remarkCount1+1 ?? 1}${" "}${
-        //   reviewData?.data[currentPage - 1]?.member.title
-        // }`
-      );
-      setValue("st_hr", formatedHr);
-      setValue("st_min", formatedMin);
       count = reviewCountData?.growingup;
       data = stateFromPreviousScreen.counts.growingup;
     } else if (reviewButton == "addition1" || reviewButton == "diary") {
-      if (reviewData?.data[currentPage - 1]?.remarks == null) {
-        remarkCount1 = 1;
-      } else {
-        remarkCount1 = reviewData?.data[currentPage - 1]?.remarks.length;
-      }
-
-      setValue(
-        "review_title",
-        `${reviewData?.data[currentPage - 1]?.member.title}`
-        // `Re${remarkCount1+1 ?? 1}${" "}${
-        //   reviewData?.data[currentPage - 1]?.member.title
-        // }`
-      );
-      setValue("st_hr", formatedHr);
-      setValue("st_min", formatedMin);
       count = reviewCountData?.diary ?? reviewCountData?.addition1;
       data =
         stateFromPreviousScreen.counts.diary ??
         stateFromPreviousScreen.counts.addition1;
     } else if (reviewButton == "addition2") {
-      if (reviewData?.data[currentPage - 1]?.remarks == null) {
-        remarkCount1 = 1;
-      } else {
-        remarkCount1 = reviewData.data[currentPage - 1].remarks.length;
-      }
-
-      setValue(
-        "review_title",
-        `${reviewData?.data[currentPage - 1]?.member.title}`
-        // `Re${remarkCount1+1 ?? 1}${" "}${
-        //   reviewData?.data[currentPage - 1]?.member.title
-        // }`
-      );
-      setValue("st_hr", formatedHr);
-      setValue("st_min", formatedMin);
       count = reviewCountData?.addition2;
       data = stateFromPreviousScreen.counts.addition2;
     }
@@ -369,13 +329,17 @@ const Remarkspending_review = () => {
       date1 = formatDateString(data.reviewDate1);
     }
 
+    const followUpText = data.Remarkspending_textfield?.trim();
+
     try {
-      const dataRequest = {
+      const dataRequest: any = {
         status: 1,
-        text: data.Remarkspending_textfield,
-        title: data.review_title,
         date: `${date1}T${data.st_hr}:${data.st_min}:00`,
       };
+      if (followUpText) {
+        dataRequest.text = data.Remarkspending_textfield;
+        dataRequest.title = data.review_title;
+      }
       const apiData = await apiClient.put(
         "api/updateRemark/" + id,
         dataRequest,
@@ -510,9 +474,9 @@ const Remarkspending_review = () => {
                     <Grid xs={10} className="bgorange">
                       <Controller
                         control={control}
-                        defaultValue={
-                          reviewData?.data[currentPage - 1]?.member.title
-                        }
+                        defaultValue={getFollowUpTitle(
+                          reviewData?.data[currentPage - 1]
+                        )}
                         name="review_title"
                         render={({ field }) => {
                           return (
