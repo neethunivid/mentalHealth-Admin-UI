@@ -75,6 +75,7 @@ const SearchModifyDelete = () => {
         console.error("403 error occurred");
       } else {
         console.error("Error occurred:", error);
+        alert("検索に失敗しました。" + (error?.response?.data?.error ?? ""));
       }
     }
 

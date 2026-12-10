@@ -5,7 +5,6 @@ import { useForm, Controller } from 'react-hook-form';
 import '../../../assets/css/health.css';
 import calenderimage from '../../../assets/images/icon_calender.gif'
 import btncsvdownload from '../../../assets/images/btn.gif'
-import submit from '../../../assets/images/pg_15_btn_left.gif'
 import refresh from '../../../assets/images/pg_15_btn_right.gif'
 import ReactDatePicker from "react-datepicker";
 import SearchMoDelDate from "./Member monitor Comp/SearchMoDelDate";
@@ -18,10 +17,8 @@ const DownloadRemark = () => {
     const batchDownload = watch('batchDownload');
     const downloadByType = watch('downloadByType');
     const checkboxes1To5 = watch(['normal', 'anxiety', 'blackmail', 'other', 'growingup']);
-    const [remarkData, setRemarkData] = useState([]);
     const [resetDateFields, setResetDateFields] = useState(false);
     const [isButtonDisabled, setButtonDisabled] = useState(false);
-    const [count, setCount] = useState<any>();
 
     //handling the batch download checkbox
     const handleCheckboxAChange = (value: any) => {
@@ -56,27 +53,25 @@ const DownloadRemark = () => {
 
         }
     };
-    const handleDownloadByType = (name: any, value: any) => {
-        if (downloadByType) {
-            setValue(name, value);
+    const handleDownloadByType = (value: boolean, onChange: (value: boolean) => void) => {
+        if (getValues('downloadByType')) {
+            onChange(value);
         }
     };
-    const onSubmit = (data: any) => {
-        setRemarkData([]);
-        setCount(0);
-        DownloadSearchResult(data)
-
+    // The bottom button downloads directly (search results list removed per Admin Check 3)
+    const onSubmit = () => {
+        remarkCsvDownload();
     };
 
 
     const remarkCsvDownload = () => {
         const formData = getValues();
-        if (!batchDownload && !downloadByType) {
-            alert("ダウンロード方法を選択し、ダウンロードボタンを押して下さい。");
+        const hasFilter = formData.speechnumber || formData.id || formData.keyword || formData.fromDate || formData.toDate;
+        if (!batchDownload && !downloadByType && !hasFilter) {
+            alert("いずれかの項目を入力するか、ダウンロード方法を選択して下さい。");
             return
-        } else {
-            DownloadCsvRemark(formData)
         }
+        DownloadCsvRemark(formData)
     };
     const handleReset = () => {
         setResetDateFields(true);
@@ -89,38 +84,10 @@ const DownloadRemark = () => {
     }, [resetDateFields, reset]);
 
 
-    const DownloadSearchResult = async (data: any) => {
-        setButtonDisabled(true);
-        const formattedFromDate = data.toDate ? `${data.fromDate}T00:00:00` : "";
-        const formattedToDate = data.toDate ? `${data.toDate}T23:59:59` : ""
-        const dataRequest = {
-            ...(data.speechnumber && { remarkid: data.speechnumber }),
-            ...(data.id && { memberid: data.id }),
-            ...(data.keyword && { title: data.keyword }),
-            ...(data.fromDate && { "fromDate": formattedFromDate }),
-            ...(data.toDate && { "toDate": formattedToDate }),
-        }
-        try {
-            apiData = await ApiClient.post('api/searchRemarks', dataRequest, {});
-            if (apiData) {
-                setRemarkData(apiData.data.data)
-                setCount(apiData.data.count)
-                setButtonDisabled(false);
-            }
-        } catch (error: any) {
-            if (error.response && error.response.status === 403) {
-                console.log("403 error occurred");
-            } else {
-                console.log("Error occurred:", error);
-            }
-        }
-
-    }
-
     //download the csv format of remarks 
     const DownloadCsvRemark = async (data: any) => {
-        const formattedFromDate = data.toDate ? `${data.fromDate}T00:00:00` : "";
-        const formattedToDate = data.toDate ? `${data.toDate}T23:59:59` : ""
+        const formattedFromDate = data.fromDate ? `${data.fromDate}T00:00:00` : "";
+        const formattedToDate = data.toDate ? `${data.toDate}T23:59:59` : "";
         const dataRequest = {
             ...(data.speechnumber && { remarkid: (data.speechnumber) }),
             ...(data.id && { memberid: data.id }),
@@ -131,16 +98,14 @@ const DownloadRemark = () => {
             // "memberid":data.id,
             // "title":data.keyword,
             // "fromDate":formattedFromDate,
-            // "toDate":formattedToDate,
-            "chkall": data.batchDownload == true ? 1 : 0,
-            "chkspecify": data.downloadByType == true ? 1 : 0,
-            "normal": data.normal == true ? 1 : 0,
-            "anxiety": data.anxiety == true ? 1 : 0,
-            "blackmail": data.blackmail == true ? 1 : 0,
-            "other": data.other == true ? 1 : 0,
-            "growingup": data.growingup == true ? 1 : 0,
-            "addition1": data.addition1 == true ? 1 : 0,
-            "addition2": data.addition2 == true ? 1 : 0,
+            // "toDate":formattedToDate,           
+            "normal": data.normal,
+            "anxiety": data.anxiety,
+            "blackmail": data.blackmail,
+            "other": data.other,
+            "growingup": data.growingup,
+            "diary": !!data.addition1,
+            "addition2": data.addition2,
         }
         try {
             apiData = await ApiClient.post('api/export/remarksDownload', dataRequest, {});
@@ -155,15 +120,6 @@ const DownloadRemark = () => {
             }
         }
 
-    }
-    function formatDate(date: any) {
-        const year = date.getFullYear().toString().padStart(4, '0');
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
-        const day = date.getDate().toString().padStart(2, '0');
-        const dayOfWeek = date.toLocaleString('en-US', { weekday: 'short' });
-        const hours = date.getHours().toString().padStart(2, '0');
-        const minutes = date.getMinutes().toString().padStart(2, '0');
-        return `${year}/${month}/${day} ${dayOfWeek} ${hours}:${minutes}`;
     }
 
     //converting the api response to csv format 
@@ -275,9 +231,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="normal"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value}
-                                            onChange={(e) => handleDownloadByType('normal', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value)}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">普通</span>
                                 </Grid>
@@ -286,9 +246,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="anxiety"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('anxiety', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">不安 </span>
                                 </Grid>
@@ -296,9 +260,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="blackmail"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('blackmail', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">強迫  </span>
                                 </Grid>
@@ -306,9 +274,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="other"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('other', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">その他 </span>
                                 </Grid>
@@ -316,8 +288,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="growingup"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field} checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('growingup', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">成長 </span>
                                 </Grid>
@@ -325,8 +302,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="addition1"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field} checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('addition1', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">日記 </span>
                                 </Grid>
@@ -334,8 +316,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="addition2"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field} checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('addition2', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">新規2</span>
                                 </Grid>
@@ -344,21 +331,11 @@ const DownloadRemark = () => {
 
                             </Grid>
 
-                            <Grid item xs={12} container className="black" padding={2}>
-
-                                <Grid item xs={2}><span className="black"></span></Grid>
-                                <Grid item xs={4}>
-                                    <Button type="button" onClick={() => remarkCsvDownload()}>
-                                        <img src={btncsvdownload} alt="library" />
-                                    </Button></Grid>
-
-                            </Grid>
-
                         </Grid>
                         <Grid item xs={12}>
                             <Grid container display={"flex"} justifyContent={"center"}>
                                 <Button type="submit" disabled={isButtonDisabled}>
-                                    <img src={submit} />
+                                    <img src={btncsvdownload} alt="ダウンロード" />
                                 </Button>
                                 <Button type="button" onClick={() => handleReset()}>
                                     <img src={refresh} />
@@ -366,86 +343,6 @@ const DownloadRemark = () => {
                             </Grid>
                         </Grid>
                     </form>
-                    {remarkData ?
-                        <>
-                            <Grid xs={12} className="member_moniter_content_list">
-                                <Grid xs={4}>
-                                    <Grid xs={12} className="content-row">
-                                        <Grid xs={4} className="black">
-                                            <span>★検索結果 ：</span>
-                                        </Grid>
-                                        <Grid xs={8}>
-                                            <span className="member_mointer_content_red-text">
-                                                {remarkData?.length ? remarkData.length : 0} 件　{count ? count : 0} 件中
-                                            </span>
-                                        </Grid>
-                                    </Grid>
-                                </Grid>
-                            </Grid>
-                            <Grid item xs={12} padding={2} className="bdr_blue_bottom"></Grid>
-                        </>
-                        : null}
-                    <Grid className="hr"></Grid>
-                    <Grid className="hr"></Grid>
-                    <Grid className="hr"></Grid>
-
-                    {remarkData?.map((item: any, index: any) => {
-                        const itemDate = item.date
-                            ? new Date(item.date[0], item.date[1] - 1, item.date[2], item.date[3], item.date[4])
-                            : null;
-
-                        const formattedDate = itemDate ? formatDate(itemDate) : null;
-                        return (
-                            <>
-                                <Grid container key={index}>
-                                    <Grid item xs={8}>
-                                        <ul className="black_bold">
-                                            <li className="list_style member_mointer_content_listData">
-                                                <Grid container>
-                                                    <Grid item xs={12} flexDirection='row'>
-                                                        <Grid>●発言No: {item.remarkNo}</Grid>
-
-                                                    </Grid>
-                                                    <Grid item xs={12}>
-                                                        ●発言日： {formattedDate}
-                                                    </Grid>
-                                                    <Grid item xs={12}>
-                                                        ●ID：{item.memberid}
-                                                    </Grid>
-                                                    <Grid item xs={12}>
-                                                        ●タイプ区分：{item.normal === 1 ? "普通神経症の部屋" :
-                                                            item.other === 1 ? "その他の部屋" :
-                                                                item.blackmail === 1 ? "強迫神経症の部屋" :
-                                                                    item.anxiety === 1 ? "不安神経症の部屋" :
-                                                                        item.growingup === 1 ? "成長の部屋" :
-                                                                            item.addition ? item.addition : item.additional}
-                                                    </Grid>
-                                                    <Grid item xs={12}>
-                                                        ●Mail：{item.emailPc}
-                                                    </Grid>
-                                                    <Grid item xs={12}>
-                                                        ●タイトル：{item.title}
-                                                    </Grid>
-                                                    <Grid item xs={12}>
-                                                        ●発言内容：{item.text}
-                                                    </Grid>
-                                                </Grid>
-                                            </li>
-                                        </ul>
-                                    </Grid>
-                                    <Grid
-                                        item
-                                        xs={4}
-                                        container
-                                        justifyContent="flex-end"
-                                        alignItems="baseline"
-                                    >
-                                    </Grid>
-                                </Grid>
-                                <Grid xs={12} className="bdr_blue_bottom"></Grid>
-                            </>
-                        );
-                    })}
                 </Grid>
             </Grid>
 

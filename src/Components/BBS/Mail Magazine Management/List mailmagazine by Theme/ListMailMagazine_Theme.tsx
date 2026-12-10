@@ -130,7 +130,7 @@ const ListMailMagazine_Theme = () => {
             </Button>
             <a
               className="list-mail-magazine_a"
-              onClick={() => downloadMail(params.id)}
+              onClick={() => downloadMail(params.row.mailMagJobId)}
             >
               <label className="list-mail-magazine-theme_lab">download</label>
             </a>
