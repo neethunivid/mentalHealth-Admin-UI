@@ -432,7 +432,7 @@ const Remarkspending_review = () => {
       <Grid item xs={3}>
         <LeftPanBBS />
       </Grid>
-      <Grid item className="mg_lftrgt" xs={7}>
+      <Grid item className="mg_lftrgt" xs={8}>
         <Remark_Pen_Header
           reviewButton={reviewButton}
           typeDivision={stateFromPreviousScreen.typeDivision}
@@ -449,7 +449,7 @@ const Remarkspending_review = () => {
         {reviewData && reviewData?.data.length !== 0 ? (
           <div>
             <form id="form" onSubmit={handleSubmit(onSubmit)}>
-              <Grid container>
+              <Grid container >
                 <Remark_pen_table_data
                   reviewButton={reviewButton}
                   reviewData={reviewData?.data[currentPage - 1]}
@@ -462,7 +462,7 @@ const Remarkspending_review = () => {
                 />
               </Grid>
               <Grid className="tpspc_1"></Grid>
-              <Grid container>
+              <Grid container >
                 <Grid item xs={6}>
                   <Remark_pen_Content_box
                     reviewData={reviewData?.data[currentPage - 1]}
