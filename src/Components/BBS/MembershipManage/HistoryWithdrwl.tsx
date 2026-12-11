@@ -49,7 +49,7 @@ const Histroy_withdrawal = () => {
    {
      field: 'name', headerName: '名前', width:100,sortable:false,maxWidth:200,
      renderCell: (params) => {
-       const fullName = `${params.row?.member?.name} ${params.row?.member?.name2}`; // Combine name and name2 fields
+       const fullName = `${params.row?.member?.name2} ${params.row?.member?.name}`; // Combine name and name2 fields
  
        return (
         <Tooltip title={fullName}>

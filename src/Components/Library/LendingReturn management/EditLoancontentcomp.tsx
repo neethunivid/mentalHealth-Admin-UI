@@ -40,7 +40,7 @@ const Edit_LoanLendercompo = () => {
    {
      field: 'pref', headerName: '都道府県', width:150,sortable:false,
      renderCell: (params) => {
-       const fullName = `${params.row?.member?.name} ${params.row?.member?.name2}`; // Combine name and name2 fields
+       const fullName = `${params.row?.member?.name2} ${params.row?.member?.name}`; // Combine name and name2 fields
  
        return (
         <Tooltip title={fullName}>

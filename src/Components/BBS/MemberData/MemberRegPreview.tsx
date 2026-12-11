@@ -274,19 +274,19 @@ const MemberRegPreview = () => {
             <Grid className="hr"></Grid>
             <PreviewLeftRow
               title="・名前（漢字） 姓"
-              value={memberData?.memberReg?.MemberReg_name}
-            />
-            <PreviewLeftRow
-              title="  ・名前（漢字） 名"
               value={memberData?.memberReg?.MemberReg_name2}
             />
             <PreviewLeftRow
+              title="  ・名前（漢字） 名"
+              value={memberData?.memberReg?.MemberReg_name}
+            />
+            <PreviewLeftRow
               title="  ・ふりがな     姓"
-              value={memberData?.memberReg?.MemberReg_namek}
+              value={memberData?.memberReg?.MemberReg_namek2}
             />
             <PreviewLeftRow
               title="  ・ふりがな     名"
-              value={memberData?.memberReg?.MemberReg_namek2}
+              value={memberData?.memberReg?.MemberReg_namek}
             />
             <PreviewLeftRow
               title="  ・ID"
