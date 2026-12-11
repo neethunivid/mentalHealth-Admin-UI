@@ -736,7 +736,7 @@ const UserWithdrawn = () => {
                                                             control={control}
                                                             defaultValue={itemData?.member?.namek2}
                                                             textBoxEnabled={false}
-                                                            name={"namek"}
+                                                            name={"namek2"}
                                                             type={"text"}
                                                         />
                                                     </Grid>
@@ -747,7 +747,7 @@ const UserWithdrawn = () => {
                                                             control={control}
                                                             defaultValue={itemData?.member?.namek}
                                                             textBoxEnabled={false}
-                                                            name={"namek2"}
+                                                            name={"namek"}
                                                             type={"text"}
                                                         />
                                                     </Grid>

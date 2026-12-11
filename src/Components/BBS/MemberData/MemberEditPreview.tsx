@@ -258,16 +258,16 @@ const MemberEditPreview = () => {
                                     value={memberData?.memberno} />
                                 <PreviewLeftRow
                                     title="・名前（漢字） 姓"
-                                    value={memberData?.name} />
-                                <PreviewLeftRow
-                                    title="  ・名前（漢字） 名"
                                     value={memberData?.name2} />
                                 <PreviewLeftRow
+                                    title="  ・名前（漢字） 名"
+                                    value={memberData?.name} />
+                                <PreviewLeftRow
                                     title="  ・ふりがな     姓"
-                                    value={memberData?.namek} />
+                                    value={memberData?.namek2} />
                                 <PreviewLeftRow
                                     title="  ・ふりがな     名"
-                                    value={memberData?.namek2} />
+                                    value={memberData?.namek} />
                                 <PreviewLeftRow
                                     title="  ・ID"
                                     value={memberData?.memberid} />

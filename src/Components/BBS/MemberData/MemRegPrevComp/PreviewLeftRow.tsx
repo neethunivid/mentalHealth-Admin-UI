@@ -14,7 +14,7 @@ const PreviewLeftRow = ({ title,value }: LayoutProps) => {
           <span>{title}</span>
         </Grid>
         <Grid  item xs={5} >
-          <input  readOnly={true} value={value} type="text" className="bdr_text" />
+          <input  readOnly={true} value={value ?? ""} type="text" className="bdr_text" />
         </Grid>
       </Grid>
  
