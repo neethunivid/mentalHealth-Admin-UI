@@ -10,28 +10,33 @@
   margin-top: 2px;
   padding: 0 !important;
 }
-.leftpan-container{
+
+.leftpan-container {
   .link {
-    color:blue  !important;
-        }
+    color: blue !important;
+  }
 
   .active_link {
     color: red !important;
-       }
-  .box-container{
-     padding :20px;
-    }
-  .margintop{
-      margin-top:2px;
-    }
-  .height{
+  }
+
+  .box-container {
+    padding: 20px;
+  }
+
+  .margintop {
+    margin-top: 2px;
+  }
+
+  .height {
     height: 30px;
-      }
-  .black_left_menu{
-    font-family:Verdana, Arial, Helvetica, sans-serif;
-    font-size:11px;
-    line-height:22px;
-    text-decoration:underline;
+  }
+
+  .black_left_menu {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 22px;
+    text-decoration: underline;
     color: blue !important;
-}
+  }
 }
