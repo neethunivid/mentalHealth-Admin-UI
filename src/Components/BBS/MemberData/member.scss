@@ -257,3 +257,21 @@
 .cursor_pointer {
   cursor: pointer;
 }
+.member-icon-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 4px;
+}
+
+.member-icon-choice {
+  width: 64px;
+  margin: 0 !important;
+  align-items: center;
+}
+
+.member-icon-image {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}

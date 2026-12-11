@@ -1,3 +1,4 @@
+import "./member.scss";
 import { Button, Grid } from "@mui/material";
 import React, { useEffect, useState,useRef } from "react";
 import LeftPanBBS from "../../Common/LeftPanBBS";
@@ -200,6 +201,7 @@ const MemberEditPreview = () => {
                 addition2: memberData.checkboxGroup6Title ? memberData.checkboxGroup6Title : "",
                 statement_title: memberData.statement_title ? memberData.statement_title : "",
                 statement_text: memberData.statement_text ? memberData.statement_text : "",
+                icon: memberData.icon ? String(memberData.icon) : undefined,
             };
             const apiData = await apiClient.put(
                 "api/members/admin/updatemember",
@@ -366,19 +368,34 @@ const MemberEditPreview = () => {
                                     title="・発言内容"
                                     value={memberData?.statement_text} /> */}
                                 <Grid className="content-row">
-                                    <Grid xs={12}>
-                                     <span className="black">・発言内容</span>
+                                    <Grid className="black" item xs={3} paddingBottom={0.5}>
+                                        <label htmlFor="dynamic-textarea">・発言内容</label>
+                                    </Grid>
+                                    <Grid item xs={9}>
+                                        <textarea
+                                            ref={textareaRef}
+                                            id="dynamic-textarea"
+                                            style={{ height: textareaHeight, width: "90%" }}
+                                            className="bdr_text4"
+                                            value={memberData?.statement_text}
+                                        ></textarea>
                                     </Grid>
                                 </Grid>
-
-                                <Grid className="content-row" xs={12} paddingRight={4}>
-                                    <textarea
-                                        ref={textareaRef}
-                                        id="dynamic-textarea"
-                                        style={{ height: textareaHeight }}
-                                        className="bdr_text4"
-                                        value={memberData?.statement_text}
-                                    ></textarea>
+                                <Grid className="content-row">
+                                    <Grid className="black" item xs={3} paddingBottom={0.5}>
+                                        <label>・アイコン</label>
+                                    </Grid>
+                                    <Grid item xs={9}>
+                                        {memberData?.icon ? (
+                                            <img
+                                                className="member-icon-image"
+                                                src={`/images/icon${memberData.icon}.png`}
+                                                alt={`アイコン${memberData.icon}`}
+                                            />
+                                        ) : (
+                                            <span className="black">未選択</span>
+                                        )}
+                                    </Grid>
                                 </Grid>
                             </Grid>
                         </Grid>
