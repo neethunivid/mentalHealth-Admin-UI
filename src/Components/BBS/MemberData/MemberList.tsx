@@ -199,7 +199,7 @@ const MemberListComponent = () => {
       ? 'mbr-list-blue-bg' : '';
   };
   useEffect(() => {
-    fetchMember(10, 1, "", "");
+    fetchMember(10, 1, "joinDate", "DESC");
   }, []);
 
   //fetch members

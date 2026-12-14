@@ -100,6 +100,21 @@ const SearchDeleteMailmembersbbs = () => {
       flex:1
     },
     {
+      field: "memberName",
+      headerName: "名前",
+      flex:1,
+      sortable: false,
+      headerClassName: "sixth_bdr_left_bottom mail_member_header_background",cellClassName:"gridcolumn-cells blacktxt",
+      align:'center',headerAlign:"center",
+      renderCell: (params: any) => {
+        if (params.row?.memberName != null || params.row?.memberName2 != null) {
+          const fullName = `${params.row?.memberName2 != null ? params.row?.memberName2 : ""} ${params.row?.memberName != null ? params.row?.memberName : ""}`;
+          return fullName;
+        }
+        return null;
+      },
+    },
+    {
       field: "email",
       headerName: "E-Mail",
       flex:3,

@@ -56,9 +56,9 @@ const DownloadRemark = () => {
 
         }
     };
-    const handleDownloadByType = (name: any, value: any) => {
-        if (downloadByType) {
-            setValue(name, value);
+    const handleDownloadByType = (value: boolean, onChange: (value: boolean) => void) => {
+        if (getValues('downloadByType')) {
+            onChange(value);
         }
     };
     const onSubmit = (data: any) => {
@@ -99,6 +99,13 @@ const DownloadRemark = () => {
             ...(data.keyword && { title: data.keyword }),
             ...(data.fromDate && { "fromDate": formattedFromDate }),
             ...(data.toDate && { "toDate": formattedToDate }),
+            "normal": data.normal,
+            "anxiety": data.anxiety,
+            "blackmail": data.blackmail,
+            "other": data.other,
+            "growingup": data.growingup,
+            "diary": data.addition1,
+            "addition2": data.addition2,
         }
         try {
             apiData = await ApiClient.post('api/searchRemarks', dataRequest, {});
@@ -131,16 +138,14 @@ const DownloadRemark = () => {
             // "memberid":data.id,
             // "title":data.keyword,
             // "fromDate":formattedFromDate,
-            // "toDate":formattedToDate,
-            "chkall": data.batchDownload == true ? 1 : 0,
-            "chkspecify": data.downloadByType == true ? 1 : 0,
-            "normal": data.normal == true ? 1 : 0,
-            "anxiety": data.anxiety == true ? 1 : 0,
-            "blackmail": data.blackmail == true ? 1 : 0,
-            "other": data.other == true ? 1 : 0,
-            "growingup": data.growingup == true ? 1 : 0,
-            "addition1": data.addition1 == true ? 1 : 0,
-            "addition2": data.addition2 == true ? 1 : 0,
+            // "toDate":formattedToDate,           
+            "normal": data.normal,
+            "anxiety": data.anxiety,
+            "blackmail": data.blackmail,
+            "other": data.other,
+            "growingup": data.growingup,
+            "diary": data.addition1,
+            "addition2": data.addition2,
         }
         try {
             apiData = await ApiClient.post('api/export/remarksDownload', dataRequest, {});
@@ -275,9 +280,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="normal"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value}
-                                            onChange={(e) => handleDownloadByType('normal', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value)}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">普通</span>
                                 </Grid>
@@ -286,9 +295,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="anxiety"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('anxiety', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">不安 </span>
                                 </Grid>
@@ -296,9 +309,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="blackmail"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('blackmail', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">強迫  </span>
                                 </Grid>
@@ -306,9 +323,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="other"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field}
-                                            checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('other', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">その他 </span>
                                 </Grid>
@@ -316,8 +337,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="growingup"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field} checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('growingup', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">成長 </span>
                                 </Grid>
@@ -325,8 +351,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="addition1"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field} checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('addition1', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">日記 </span>
                                 </Grid>
@@ -334,8 +365,13 @@ const DownloadRemark = () => {
                                     <Controller
                                         name="addition2"
                                         control={control}
-                                        render={({ field }) => <input type="checkbox" {...field} checked={field.value && !batchDownload}
-                                            onChange={(e) => handleDownloadByType('addition2', e.target.checked)} />}
+                                        render={({ field }) => <input
+                                            name={field.name}
+                                            ref={field.ref}
+                                            type="checkbox"
+                                            checked={Boolean(field.value) && !batchDownload}
+                                            onBlur={field.onBlur}
+                                            onChange={(e) => handleDownloadByType(e.currentTarget.checked, field.onChange)} />}
                                     />
                                     <span className="black">新規2</span>
                                 </Grid>
