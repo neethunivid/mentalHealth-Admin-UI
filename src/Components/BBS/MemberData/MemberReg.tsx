@@ -125,35 +125,35 @@ const MemberReg: React.FC = () => {
             <Grid item xs={6}>
               <Grid className="hr"></Grid>
               <RegInputField
-                error={errors.MemberReg_name}
-                firstrowHeading="・名前（漢字）姓"
-                control={control}
-                name="MemberReg_name"
-                defaultValue={memberData?.memberReg?.MemberReg_name}
-              />
-              <Grid className="hr"></Grid>
-              <RegInputField
                 error={errors.MemberReg_name2}
-                firstrowHeading="・名前（漢字） 名"
+                firstrowHeading="・名前（漢字）姓"
                 control={control}
                 name="MemberReg_name2"
                 defaultValue={memberData?.memberReg?.MemberReg_name2}
               />
               <Grid className="hr"></Grid>
               <RegInputField
-                error={errors.MemberReg_namek}
-                firstrowHeading="・ふりがな 姓"
+                error={errors.MemberReg_name}
+                firstrowHeading="・名前（漢字） 名"
                 control={control}
-                name="MemberReg_namek"
-                defaultValue={memberData?.memberReg?.MemberReg_namek}
+                name="MemberReg_name"
+                defaultValue={memberData?.memberReg?.MemberReg_name}
               />
               <Grid className="hr"></Grid>
               <RegInputField
                 error={errors.MemberReg_namek2}
-                firstrowHeading="・ふりがな 名"
+                firstrowHeading="・ふりがな 姓"
                 control={control}
                 name="MemberReg_namek2"
                 defaultValue={memberData?.memberReg?.MemberReg_namek2}
+              />
+              <Grid className="hr"></Grid>
+              <RegInputField
+                error={errors.MemberReg_namek}
+                firstrowHeading="・ふりがな 名"
+                control={control}
+                name="MemberReg_namek"
+                defaultValue={memberData?.memberReg?.MemberReg_namek}
               />
               <Grid className="hr"></Grid>
               <RegInputField

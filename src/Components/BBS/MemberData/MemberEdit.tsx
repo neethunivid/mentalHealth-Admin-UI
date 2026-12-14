@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { useState } from "react";
 import "../../../assets/css/health.css";
-import { Button, Checkbox, Grid } from "@mui/material";
+import { Button, Checkbox, FormControlLabel, Grid, Radio, RadioGroup } from "@mui/material";
 import "../MemberData/member.scss";
 import { useForm, Controller } from "react-hook-form";
 import submit from "../../../assets/images/page_ten_btn_left.gif";
@@ -952,6 +952,48 @@ const MemberEdit = () => {
                                                 defaultValue={memberData ? memberData.changeCause : apiMemberdata?.member?.changeCause}
                                             />
                                         </Grid>
+                                    </Grid>
+                                    <Grid className="hr"></Grid>
+                                    <Grid container item xs={12}>
+                                        <Grid item xs={12}>
+                                            <span className="black">・アイコン</span>
+                                            <span className="black"> （発言投稿時に使用）</span>
+                                        </Grid>
+                                        <Controller
+                                            control={control}
+                                            name="icon"
+                                            defaultValue={String(memberData?.icon ?? apiMemberdata?.member?.icon ?? "")}
+                                            render={({ field }) => (
+                                                <RadioGroup
+                                                    aria-label="アイコン"
+                                                    className="member-icon-options"
+                                                    row
+                                                    name={field.name}
+                                                    value={field.value}
+                                                    onChange={field.onChange}
+                                                >
+                                                    {Array.from({ length: 8 }, (_, index) => {
+                                                        const iconNumber = index + 1;
+                                                        return (
+                                                            <FormControlLabel
+                                                                key={iconNumber}
+                                                                className="member-icon-choice"
+                                                                value={String(iconNumber)}
+                                                                labelPlacement="top"
+                                                                control={<Radio color="primary" id={`member-edit-icon-${iconNumber}`} />}
+                                                                label={
+                                                                    <img
+                                                                        className="member-icon-image"
+                                                                        src={`/images/icon${iconNumber}.png`}
+                                                                        alt={`アイコン${iconNumber}`}
+                                                                    />
+                                                                }
+                                                            />
+                                                        );
+                                                    })}
+                                                </RadioGroup>
+                                            )}
+                                        />
                                     </Grid>
                                 </Grid>
                             </Grid>

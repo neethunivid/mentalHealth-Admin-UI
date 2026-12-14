@@ -39,7 +39,7 @@ const columns: GridColDef[] = [
   {
     field: 'name', headerName: '名前', width: 160,
     renderCell: (params) => {
-      const fullName = `${params.row.name} ${params.row.name2}`; // Combine name and name2 fields
+      const fullName = `${params.row.name2} ${params.row.name}`; // Combine name and name2 fields
 
       return (
         fullName

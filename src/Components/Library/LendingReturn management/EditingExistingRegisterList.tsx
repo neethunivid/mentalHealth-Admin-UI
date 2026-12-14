@@ -23,7 +23,7 @@ const EditingExistingRegisterList = () => {
       field: 'name', headerName: '貸出者氏名', width: 160, headerAlign: "center",
       cellClassName: "gridcolumn-cells blacktxt", sortable: false,
       renderCell: (params) => {
-        const fullName = `${params.row.name} ${params.row.name2}`; // Combine name and name2 fields
+        const fullName = `${params.row.name2} ${params.row.name}`; // Combine name and name2 fields
 
         return (
           fullName
@@ -39,7 +39,7 @@ const EditingExistingRegisterList = () => {
         field: 'prefecture', headerName: '都道府県', width: 100, headerAlign: "center",
         cellClassName: "gridcolumn-cells blacktxt", sortable: false,
         renderCell: (params) => {
-          const fullName = `${params.row.name} ${params.row.name2}`; // Combine name and name2 fields
+          const fullName = `${params.row.name2} ${params.row.name}`; // Combine name and name2 fields
   
           return (
             fullName

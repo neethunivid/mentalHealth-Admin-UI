@@ -102,7 +102,12 @@
 .blacktxt {
   font-family: Verdana, Arial, Helvetica, sans-serif;
   color: #000000;
-  font-size: 12px;
+  font-size: 13px;
+}
+
+li.blacktxt {
+  list-style-position: inside;
+  padding-left: 4px;
 }
 
 .table_bordr {
@@ -157,7 +162,7 @@
 .navtxt {
   font-family: Verdana, Arial, Helvetica, sans-serif;
   color: #551A8B;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .mglft {

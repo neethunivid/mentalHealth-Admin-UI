@@ -71,7 +71,7 @@ const NgMember = () => {
       field: 'name', headerName: '名前', width: 130,
       cellClassName: "dgridcolumn-cell", sortable: false,   headerAlign: "center",
       renderCell: (params) => {
-        const fullName = `${params.row.name} ${params.row.name2}`; // Combine name and name2 fields
+        const fullName = `${params.row.name2} ${params.row.name}`; // Combine name and name2 fields
 
         return (
           fullName
