@@ -164,37 +164,37 @@ const DownloadRemark = () => {
                 <Grid item xs={12} className="history_page">
                     <form name="downloadremark" onSubmit={handleSubmit(onSubmit)}>
                         <Grid item xs={12} className="table_seven" padding={3}>
-                            <Grid item xs={12} container className="black" padding={0.5}>
+                            {/*<Grid item xs={12} container className="black" padding={0.5}>*/}
 
-                                <Grid item xs={2}><span className="black">●発言No</span></Grid>
-                                <Grid item xs={4}><input type="text" className="bdr_text"{...register("speechnumber")} /></Grid>
-                                <Grid item xs={4}><span className="black">●発言期間</span></Grid>
-                            </Grid>
-                            <Grid item xs={12} container padding={0.5}>
-                                <Grid item xs={2}><span className="black">●ID</span></Grid>
-                                <Grid item xs={4}><input type="text" className="bdr_text"{...register("id")} /></Grid>
-                                <Grid item xs={6} container>
+                            {/*    <Grid item xs={2}><span className="black">●発言No</span></Grid>*/}
+                            {/*    <Grid item xs={4}><input type="text" className="bdr_text"{...register("speechnumber")} /></Grid>*/}
+                            {/*    <Grid item xs={4}><span className="black">●発言期間</span></Grid>*/}
+                            {/*</Grid>*/}
+                            {/*<Grid item xs={12} container padding={0.5}>*/}
+                            {/*    <Grid item xs={2}><span className="black">●ID</span></Grid>*/}
+                            {/*    <Grid item xs={4}><input type="text" className="bdr_text"{...register("id")} /></Grid>*/}
+                            {/*    <Grid item xs={6} container>*/}
 
-                                    <DwnloadRemarkDate
-                                        name="fromDate"
-                                        control={control}
-                                        setValue={setValue}
-                                        reset={resetDateFields}
-                                    />
-                                    <span className="black">~</span>
-                                    <DwnloadRemarkDate
-                                        name="toDate"
-                                        control={control}
-                                        setValue={setValue}
-                                        reset={resetDateFields}
-                                    />
-                                </Grid>
-                            </Grid>
-                            <Grid item xs={12} container padding={0.5}>
-                                <Grid item xs={2}><span className="black">●キーワード</span></Grid>
-                                <Grid item xs={4}><input type="text" className="bdr_text" {...register("keyword")} /></Grid>
+                            {/*        <DwnloadRemarkDate*/}
+                            {/*            name="fromDate"*/}
+                            {/*            control={control}*/}
+                            {/*            setValue={setValue}*/}
+                            {/*            reset={resetDateFields}*/}
+                            {/*        />*/}
+                            {/*        <span className="black">~</span>*/}
+                            {/*        <DwnloadRemarkDate*/}
+                            {/*            name="toDate"*/}
+                            {/*            control={control}*/}
+                            {/*            setValue={setValue}*/}
+                            {/*            reset={resetDateFields}*/}
+                            {/*        />*/}
+                            {/*    </Grid>*/}
+                            {/*</Grid>*/}
+                            {/*<Grid item xs={12} container padding={0.5}>*/}
+                            {/*    <Grid item xs={2}><span className="black">●キーワード</span></Grid>*/}
+                            {/*    <Grid item xs={4}><input type="text" className="bdr_text" {...register("keyword")} /></Grid>*/}
 
-                            </Grid>
+                            {/*</Grid>*/}
                             <Grid item xs={12} container padding={0.5}>
                                 <Controller
                                     name="batchDownload"
