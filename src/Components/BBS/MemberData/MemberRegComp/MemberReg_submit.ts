@@ -266,6 +266,10 @@ return;
              alert('メールアドレス2は空欄にできません')
              return
             }
+            if(fullEmailPc === fullEmailSp){
+              alert("メールアドレス1とメールアドレス2は同じにできません");
+              return;
+            }
         }
       }
       }

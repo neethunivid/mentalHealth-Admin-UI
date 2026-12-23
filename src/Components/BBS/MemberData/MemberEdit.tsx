@@ -384,9 +384,8 @@ const MemberEdit = () => {
                 type: "required",
             });
             return;
-
-
-        } else if (!data.email_mob1 && data.email_mob2) {
+        }
+        else if (!data.email_mob1 && data.email_mob2) {
             alert("メールアドレス1を正しく入力してください");
             setError("email_mob1", {
                 type: "required",
@@ -397,6 +396,15 @@ const MemberEdit = () => {
             setError("email_mob2", {
                 type: "required",
             });
+        } else if (
+            data.email_pc1 &&
+            data.email_pc2 &&
+            data.email_mob1 &&
+            data.email_mob2 &&
+            `${data.email_pc1}@${data.email_pc2}` === `${data.email_mob1}@${data.email_mob2}`
+        ) {
+            alert("メールアドレス1とメールアドレス2は同じにできません");
+            return;
         }
         else {
             if (data.change_date) {
