@@ -6,7 +6,6 @@ import ButtonLeft from '../../../../assets/images/btna1.gif';
 import ButtonRight from '../../../../assets/images/btn_back_new.gif';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from "react-redux";
-import moment from "moment";
 import ApiClient from "../../../../API/API-client";
 import { setMemberReg } from "../../../../Redux/actions";
 const SendmailmagPreviewtheme = () => {
@@ -40,13 +39,7 @@ const SendmailmagPreviewtheme = () => {
     // : '';
     const formattedDate = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
 
-    const localDateTime = moment(
-      `${formattedDate} ${sendThemeData?.email_replay_hr}:${sendThemeData?.email_replay_min}:00`,
-      "YYYY-MM-DD HH:mm:ss"
-    );
-    const utcDateTime = localDateTime.utc();
-    const formattedDateTime = utcDateTime.format("YYYY-MM-DDTHH:mm:ss");
-    const utcDate = utcDateTime.format("YYYY-MM-DD");
+    const formattedDateTime = `${formattedDate}T${sendThemeData?.email_replay_hr}:${sendThemeData?.email_replay_min}:00`;
     try {
       const dataRequest: any = {
         mailMagJobId: sendThemeData?.topics,
@@ -54,7 +47,7 @@ const SendmailmagPreviewtheme = () => {
         text: sendThemeData?.text,
         sendOutTime: formattedDateTime ?? "",
         type: sendThemeData?.type == "pc" ? "pc" : "sp",
-        date: utcDate ?? "",
+        date: formattedDate ?? "",
         sendStatus: 0,
         status: 0
 

@@ -211,7 +211,7 @@ const MemberEditPreview = () => {
             if (apiData) {
                 setButtonDisabled(false);
                 sessionStorage.removeItem("Memberdata_by_id");
-                window.location.href = "/memberaddfinish";
+                navigate("/memberaddfinish");
             }
         } catch (error: any) {
             setButtonDisabled(false);
