@@ -1,5 +1,5 @@
 import "../../../assets/css/health.css";
-import { Button, Grid, Pagination, Typography } from "@mui/material";
+import { Button, FormControlLabel, Grid, Pagination, Radio, RadioGroup, Typography } from "@mui/material";
 import {
     Box,
 } from "@mui/material";
@@ -15,6 +15,7 @@ import { fetchData } from "../../../Redux/actions";
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../MembershipManage/membermanagestyle.scss";
+import "../MemberData/member.scss";
 import occupation from "../MemberData/MemberRegComp/RegOccupation";
 import prefecture from "../MemberData/MemberRegComp/Prefeture";
 import prevButton from '../../../assets/images/btn_back.gif';
@@ -254,6 +255,7 @@ const UserWithdrawn = () => {
                 joinDate: moment(joindate, ['YYYY.M.D', 'YYYY.MM.DD']).format('YYYY-MM-DD'),
                 changeDate: itemData && itemData.member && itemData.member.changeDate !== null ? getChangedate() : "",
                 changeCause: itemData?.member?.changeCause,
+                icon: dataValue?.icon ?? itemData?.member?.icon ?? "",
                 status: 1,
                 ngMember: 0,
                 deleteRequest: 0,
@@ -329,6 +331,7 @@ const UserWithdrawn = () => {
                     joinDate: moment(joindate, ['YYYY.M.D', 'YYYY.MM.DD']).format('YYYY-MM-DD'),
                     changeDate: itemData && itemData.member && itemData.member.changeDate !== null ? getChangedate() : "",
                     changeCause: itemData?.member?.changeCause,
+                    icon: getValues("icon") ?? itemData?.member?.icon ?? "",
                     status: 5,
                     ngMember: 0,
                     deleteRequest: 0,
@@ -406,6 +409,7 @@ const UserWithdrawn = () => {
                 joinDate: moment(joindate, ['YYYY.M.D', 'YYYY.MM.DD']).format('YYYY-MM-DD'),
                 changeDate: itemData && itemData.member && itemData.member.changeDate !== null ? getChangedate() : "",
                 changeCause: itemData?.member?.changeCause,
+                icon: getValues("icon") ?? itemData?.member?.icon ?? "",
                 status: 2,
                 ngMember: 0,
                 deleteRequest: 0,
@@ -579,6 +583,7 @@ const UserWithdrawn = () => {
         // Sync react-hook-form internal state with loaded data
         setValue("statement_title", data?.remarks[0]?.title ?? "");
         setValue("statement_text", data?.remarks[0]?.text ?? "");
+        setValue("icon", String(data?.member?.icon ?? ""));
 
     };
 
@@ -1232,6 +1237,47 @@ const UserWithdrawn = () => {
                                                             />
                                                             <span className="black">（例：2024.09.25）</span>
                                                         </Grid>
+                                                    </Grid>
+                                                    <Grid container item xs={12}>
+                                                        <Grid item xs={12}>
+                                                            <span className="black">・アイコン</span>
+                                                            <span className="black"> （発言投稿時に使用）</span>
+                                                        </Grid>
+                                                        <Controller
+                                                            control={control}
+                                                            name="icon"
+                                                            defaultValue={String(itemData?.member?.icon ?? "")}
+                                                            render={({ field }) => (
+                                                                <RadioGroup
+                                                                    aria-label="アイコン"
+                                                                    className="member-icon-options"
+                                                                    row
+                                                                    name={field.name}
+                                                                    value={field.value}
+                                                                    onChange={field.onChange}
+                                                                >
+                                                                    {Array.from({ length: 8 }, (_, index) => {
+                                                                        const iconNumber = index + 1;
+                                                                        return (
+                                                                            <FormControlLabel
+                                                                                key={iconNumber}
+                                                                                className="member-icon-choice"
+                                                                                value={String(iconNumber)}
+                                                                                labelPlacement="top"
+                                                                                control={<Radio color="primary" id={`under-review-icon-${iconNumber}`} />}
+                                                                                label={
+                                                                                    <img
+                                                                                        className="member-icon-image"
+                                                                                        src={`/images/icon${iconNumber}.png`}
+                                                                                        alt={`アイコン${iconNumber}`}
+                                                                                    />
+                                                                                }
+                                                                            />
+                                                                        );
+                                                                    })}
+                                                                </RadioGroup>
+                                                            )}
+                                                        />
                                                     </Grid>
                                                 </Grid>
 
