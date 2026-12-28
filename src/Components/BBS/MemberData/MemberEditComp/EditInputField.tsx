@@ -39,7 +39,8 @@ const EditInputField = ({
     inputTypePassword,
     id,
     inputType,
-    setValue
+    setValue,
+    options
 }: any) => {
     const inputRef = useRef<HTMLInputElement | null>(null);
     const selectRef = useRef<HTMLSelectElement | null>(null);
@@ -54,7 +55,7 @@ const EditInputField = ({
         if(name=="prefecture"){
             getPref();
         }
-        if(name=="occupation"){
+        if(name=="occupation" && !options){
             getJob();
         }
         
@@ -107,7 +108,7 @@ const EditInputField = ({
                                     // defaultValue={!select1 ? jobList[defaultValue]?.name : prefList[defaultValue]?.name}
                                 >
                                     {!select1
-                                        ? jobList.map((option:any) => (
+                                        ? (options ?? jobList).map((option:any) => (
                                             <option key={option.id} value={option.name}>
                                             {option.name}
                                           </option>

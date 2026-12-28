@@ -44,6 +44,36 @@ export function formatDateTimeArray(date: any) {
   }
 }
 
+// Convert a UTC DateTime Array [year, month, day, hour, minute, second?] to local time string
+export function formatUtcDateTimeArray(date: any) {
+  if (date[5] == null) {
+    const [year, month, day, hour, minute] = date;
+    return moment
+      .utc({
+        year,
+        month: month - 1,
+        day,
+        hour,
+        minute,
+      })
+      .local()
+      .format("YYYY-MM-DD HH:mm");
+  } else {
+    const [year, month, day, hour, minute, second] = date;
+    return moment
+      .utc({
+        year,
+        month: month - 1,
+        day,
+        hour,
+        minute,
+        second,
+      })
+      .local()
+      .format("YYYY-MM-DD HH:mm:ss");
+  }
+}
+
 //function will show date plus japan day week
 export function formatDateArrayJapanWeek(dateArray: any) {
   const [year, month, day] = dateArray;
