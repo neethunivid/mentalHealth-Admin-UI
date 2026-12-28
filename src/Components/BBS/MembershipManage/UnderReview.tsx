@@ -1276,10 +1276,9 @@ const UserWithdrawn = () => {
                                     </Grid>
                                 ) : null}
                             </> :
-                            data?.data?.length == 0 &&
                             <div className="mrg_top">
                                 <Grid className="middle_table">
-                                    <Typography className="red_font"><b>このカテゴリーにデータはありませんでした。</b></Typography>
+                                    <Typography className="red_font"><b>新しい会員が見つかりませんでした。</b></Typography>
                                 </Grid>
                             </div>}
                     </Grid>}

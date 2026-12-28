@@ -1,11 +1,11 @@
-import React, { useState, useEffect,useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { DataGrid, GridColDef, GridPagination } from "@mui/x-data-grid";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchData } from "../../../Redux/actions";
 import "../../BBS/MemberData/member.scss";
 import "../../BBS/Mail Magazine Management/Mail Magazine Components/mail_magazine.scss";
-import { Grid,Button } from "@mui/material";
+import { Grid, Button } from "@mui/material";
 import LeftPanBBS from "../../Common/LeftPanBBS";
 import MailMagazineMemberlistHeader from "./Mail Magazine Components/MailMagazineMemberlistHeader";
 import arrowTop from "../../../assets/images/6th_arrow_top.gif";
@@ -28,7 +28,7 @@ export function SortedDescendingIcon() {
 const MailMagazineMemberList = () => {
   const navigate = useNavigate();
   let req: any;
-  let type:any;
+  let type: any;
   const [page, setPage] = useState<any>(0);
   const [rowsPerPage, setRowsPerPage] = useState<any>(10);
   const [currentPage, setCurrentPage] = useState(0);
@@ -43,10 +43,10 @@ const MailMagazineMemberList = () => {
   //function for list api
   const fetchMember = async (pagesize: any, pageNumber: number = 1, sortField: any, sortOrder: any, type: "email_pc" | "email_mob") => {
     setIsLoading(true);
-      pageNumber -= 1;
+    pageNumber -= 1;
     try {
       req = {
-        type:type,
+        type: type,
         pageNumber: pageNumber,
         pageSize: pagesize,
         ...(sortField && { sortField: sortField }),
@@ -65,57 +65,57 @@ const MailMagazineMemberList = () => {
   };
   //cals the listingapi in the loading of the page
   useEffect(() => {
-    fetchMember(10,1,"","","email_pc");
+    fetchMember(10, 1, "", "", "email_pc");
   }, []);
   //defines the column of a datagrid
   const columns: GridColDef[] = [
-    
+
     {
       field: "date",
       headerName: "登録日",
       sortable: false,
-      headerClassName: "sixth_bdr_left_bottom mail_member_header_background",cellClassName:"gridcolumn-cells blacktxt",
-      align:'center',headerAlign:"center",
+      headerClassName: "sixth_bdr_left_bottom mail_member_header_background", cellClassName: "gridcolumn-cells blacktxt",
+      align: 'center', headerAlign: "center",
       renderCell: (params: any) => {
         if (params.row?.date && params.row?.date?.length >= 3) {
-        const year = params.row?.date[0];
-        const month = String(params.row?.date[1]).padStart(2, "0");
-        const day = String(params.row?.date[2]).padStart(2, "0");
-        const formattedDate = `${year}.${month}.${day}`;
-        return formattedDate;
-      }
-      return null;
-    },
-      flex:1
+          const year = params.row?.date[0];
+          const month = String(params.row?.date[1]).padStart(2, "0");
+          const day = String(params.row?.date[2]).padStart(2, "0");
+          const formattedDate = `${year}.${month}.${day}`;
+          return formattedDate;
+        }
+        return null;
+      },
+      flex: 1
     },
     {
       field: "email",
       headerName: "E-Mail",
-      flex:2,
+      flex: 2,
       sortable: false,
-      headerClassName: "td_ninteen_1 mail_member_header_background",cellClassName:"gridcolumn-cells blacktxt",
-      align:'center',headerAlign:"center",
-      renderCell: (params:any) => {
+      headerClassName: "td_ninteen_1 mail_member_header_background", cellClassName: "gridcolumn-cells blacktxt",
+      align: 'center', headerAlign: "center",
+      renderCell: (params: any) => {
         if (isPcClicked && params.row?.email) {
           return params.row?.email;
         }
-        else{
+        else {
           return params.row?.emailMob;
         }
-      
+
       },
     },
     {
       field: "name",
       headerName: "名前",
-      flex:1,
+      flex: 1,
       sortable: false,
-      headerClassName: "sixth_bdr_left_bottom mail_member_header_background",cellClassName:"gridcolumn-cells blacktxt",
-      align:'center',headerAlign:"center",
+      headerClassName: "sixth_bdr_left_bottom mail_member_header_background", cellClassName: "gridcolumn-cells blacktxt",
+      align: 'center', headerAlign: "center",
       renderCell: (params: any) => {
-        if (params.row?.memberName!=null || params.row?.memberName2!=null) {
-        const fullName = `${params.row?.memberName!=null?params.row?.memberName:""} ${params.row?.memberName2!=null?params.row?.memberName2:""}`;
-        return fullName;
+        if (params.row?.memberName != null || params.row?.memberName2 != null) {
+          const fullName = `${params.row?.memberName2 != null ? params.row?.memberName2 : ""} ${params.row?.memberName != null ? params.row?.memberName : ""}`;
+          return fullName;
         }
         return null;
       },
@@ -123,37 +123,37 @@ const MailMagazineMemberList = () => {
     {
       field: "id",
       headerName: "ID",
-      flex:1,
+      flex: 1,
       sortable: false,
-      headerClassName: "sixth_bdr_left_bottom mail_member_header_background",align:'center',headerAlign:"center",cellClassName:"gridcolumn-cells blacktxt",
-      renderCell: (params:any) => {
+      headerClassName: "sixth_bdr_left_bottom mail_member_header_background", align: 'center', headerAlign: "center", cellClassName: "gridcolumn-cells blacktxt",
+      renderCell: (params: any) => {
         if (params.row?.memberId) {
           return params.row?.memberId;
         }
         // Return a fallback value if the property is not available
         return null;
-    },
-  }
+      },
+    }
   ];
-//to render data according to pc and mobile click
+  //to render data according to pc and mobile click
   const [isPcClicked, setIsPcClicked] = useState(true);
   const [isMobileClicked, setIsMobileClicked] = useState(false);
- //function called in the pc click
+  //function called in the pc click
   const handlePcClick = () => {
     setIsPcClicked(true);
     setIsMobileClicked(false);
-   fetchMember(10, 1,sortField??"",sortOrder??"", "email_pc");
-   setpagesizevalue(0);
-   setSelectedValue(10);
-   setCurrentPage(1);
+    fetchMember(10, 1, sortField ?? "", sortOrder ?? "", "email_pc");
+    setpagesizevalue(0);
+    setSelectedValue(10);
+    setCurrentPage(1);
   };
 
-//function called in the mobile click
+  //function called in the mobile click
   const handleMobileClick = () => {
     setIsPcClicked(false);
     setIsMobileClicked(true);
-   
-    fetchMember(10, 1,sortField??"",sortOrder??"", "email_mob");
+
+    fetchMember(10, 1, sortField ?? "", sortOrder ?? "", "email_mob");
     setpagesizevalue(0);
     setSelectedValue(10);
     setCurrentPage(1);
@@ -165,15 +165,15 @@ const MailMagazineMemberList = () => {
     a.download = fileName
     a.href = window.URL.createObjectURL(blob)
     const clickEvt = new MouseEvent('click', {
-        view: window,
-        bubbles: true,
-        cancelable: true,
+      view: window,
+      bubbles: true,
+      cancelable: true,
     })
     a.dispatchEvent(clickEvt)
     a.remove()
-}
-//function to covert date array in the yyyy-mm-dd format
-function formatDate(date: any) {
+  }
+  //function to covert date array in the yyyy-mm-dd format
+  function formatDate(date: any) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
@@ -182,44 +182,44 @@ function formatDate(date: any) {
     const seconds = String(date.getSeconds()).padStart(2, '0');
 
     return `${year}${month}${day}${hours}${minutes}${seconds}`;
-}
-//doawnload the bbsmemberlist
+  }
+  //doawnload the bbsmemberlist
 
-const downloadbbsList= async ()=>{
-  const dataRequest = {
-       type:isPcClicked?"PC":"MOB" ,
-       listType:"BBS"
-  
-}
-try {
-   const apiData = await ApiClient.post('api/export/mailmagUserDownload', dataRequest);
-   const date = new Date();
-   const formattedDate = formatDate(date);
-   if (apiData) {
-       downloadFile(apiData.data, `mailmemberBBS_List_${formattedDate}`, 'text/csv')
-   }
+  const downloadbbsList = async () => {
+    const dataRequest = {
+      type: isPcClicked ? "PC" : "MOB",
+      listType: "BBS"
 
-} catch (error: any) {
-   if (error.response && error.response.status === 403) {
+    }
+    try {
+      const apiData = await ApiClient.post('api/export/mailmagUserDownload', dataRequest);
+      const date = new Date();
+      const formattedDate = formatDate(date);
+      if (apiData) {
+        downloadFile(apiData.data, `mailmemberBBS_List_${formattedDate}`, 'text/csv')
+      }
 
-       console.error("403 error occurred");
-   } else {
+    } catch (error: any) {
+      if (error.response && error.response.status === 403) {
 
-       console.error("Error occurred:", error);
-   }
-}
+        console.error("403 error occurred");
+      } else {
 
-}
-const handleDownload=()=>{
-  downloadbbsList();
-}
-//pagination
+        console.error("Error occurred:", error);
+      }
+    }
+
+  }
+  const handleDownload = () => {
+    downloadbbsList();
+  }
+  //pagination
   const goToPage = (pageNumber: number) => {
     setCurrentPage(pageNumber);
-    fetchMember(selectedValue, pageNumber, sortField??"", sortOrder??"",isPcClicked ? type="email_pc" :type= "email_mob");
-}
+    fetchMember(selectedValue, pageNumber, sortField ?? "", sortOrder ?? "", isPcClicked ? type = "email_pc" : type = "email_mob");
+  }
 
-const getPageInfo = (data: any) => {
+  const getPageInfo = (data: any) => {
     let page: any = currentPage ? currentPage : 1;
     let offset: any = ((page - 1) * selectedValue) + 1
     let count: any = page * selectedValue;
@@ -228,10 +228,10 @@ const getPageInfo = (data: any) => {
 
 
     if (count > totalRows) {
-        count = totalRows;
+      count = totalRows;
     }
     return (<>
-       <span className='padding'>
+      <span className='padding'>
         <span className='black'>{data?.count + "件中"}</span>
         <span className='black'>{offset}〜{count}件 </span>
         {page > 1 && <img onClick={() => { goToPage(currentPage - 1) }} src={arrowBack}></img>}
@@ -258,13 +258,13 @@ const getPageInfo = (data: any) => {
     setSelectedValue(event.target.value);
     setCurrentPage(1);
     // navigate('/memberlist', { state: { pagesize: event.target.value } });
-    fetchMember(event.target.value,1,sortField,sortOrder,isPcClicked ? type= "email_pc" : type="email_mob");
+    fetchMember(event.target.value, 1, sortField, sortOrder, isPcClicked ? type = "email_pc" : type = "email_mob");
   };
   //sort button click handling
   const handleSortClick = (field: any, sortorder: any) => {
     setSortField(field);
     setSortOrder(sortorder)
-    fetchMember(selectedValue ? selectedValue : 10, currentPage ? currentPage : 1, field, sortorder,isPcClicked ? type="email_pc" :type= "email_mob")
+    fetchMember(selectedValue ? selectedValue : 10, currentPage ? currentPage : 1, field, sortorder, isPcClicked ? type = "email_pc" : type = "email_mob")
   }
   //bg colour change for odd and even rows
   const getRowClassName = (params: any) => {
@@ -277,8 +277,8 @@ const getPageInfo = (data: any) => {
     display: "none",
   };
 
-  
-//taking json data for pagination
+
+  //taking json data for pagination
   const jsonData = [
     { value: "10", label: "10" },
     { value: "25", label: "25" },
@@ -319,14 +319,14 @@ const getPageInfo = (data: any) => {
           <Grid xs={12} className="mail_magazine_list_header">
             <Grid xs={10}>
               {" "}
-              <button className={isPcClicked?'Active_btnmailmag':'Inactive_btnmailmag'}
-                onClick={handlePcClick} 
+              <button className={isPcClicked ? 'Active_btnmailmag' : 'Inactive_btnmailmag'}
+                onClick={handlePcClick}
               >
                 PC
               </button>
               {" | "}
               <button
-                onClick={handleMobileClick} className={isMobileClicked?'Active_btnmailmag':'Inactive_btnmailmag'}
+                onClick={handleMobileClick} className={isMobileClicked ? 'Active_btnmailmag' : 'Inactive_btnmailmag'}
               >
                 携帯
               </button>
@@ -343,78 +343,78 @@ const getPageInfo = (data: any) => {
             </Grid>
           </Grid>
           {!isLoading && data && data.data ?
-          <Grid>
-        
-            <Grid
-              xs={10} >
-              <DataGrid
-               sx={{
-                '.MuiDataGrid-iconButtonContainer': {
-                  visibility: 'visible',
-                },
-                '.MuiDataGrid-sortIcon': {
-                  opacity: 'inherit !important',
-                },
-              }}
-              // columns={columns}
-              columns={columns.map((col) => ({
-                ...col,
-                renderHeader: (params: any) => <CustomHeader column={params} />,
-              }))}
-                rows={data?.data ?? []}
-                getRowClassName={getRowClassName}
-             
-                disableColumnMenu={true}
-                autoHeight
-                hideFooter
-                hideFooterSelectedRowCount
-                rowHeight={38} 
-               columnHeaderHeight={38}
-              />
-            </Grid>
-            <Grid className='hr'></Grid>
+            <Grid>
+
+              <Grid
+                xs={10} >
+                <DataGrid
+                  sx={{
+                    '.MuiDataGrid-iconButtonContainer': {
+                      visibility: 'visible',
+                    },
+                    '.MuiDataGrid-sortIcon': {
+                      opacity: 'inherit !important',
+                    },
+                  }}
+                  // columns={columns}
+                  columns={columns.map((col) => ({
+                    ...col,
+                    renderHeader: (params: any) => <CustomHeader column={params} />,
+                  }))}
+                  rows={data?.data ?? []}
+                  getRowClassName={getRowClassName}
+
+                  disableColumnMenu={true}
+                  autoHeight
+                  hideFooter
+                  hideFooterSelectedRowCount
+                  rowHeight={38}
+                  columnHeaderHeight={38}
+                />
+              </Grid>
+              <Grid className='hr'></Grid>
               <Grid className="content-row">
                 <Grid className="p6red_bg_left size"></Grid>
-            <Grid xs={10} container className=" p6red_bg_midle">
-              <Grid xs={4} className="black"></Grid>
-              <Grid xs={4} className="black">
-                <Grid
-                  container
-                  flexDirection={"row"}
-                  justifyContent={"center"}
-                  alignSelf={"center"}
-                  padding={1}
-                >
-                  <span className="black">列を表示</span>
-                  <select
-                    value={selectedValue}
-                    onChange={handleChangeRowsPerPage}
-                  >
-                    defaultValue={jsonData[0].label}
-                    {jsonData.map((option) => (
-                      <option key={option.value} value={option.label}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                  <Grid></Grid>
+                <Grid xs={10} container className=" p6red_bg_midle">
+                  <Grid xs={4} className="black"></Grid>
+                  <Grid xs={4} className="black">
+                    <Grid
+                      container
+                      flexDirection={"row"}
+                      justifyContent={"center"}
+                      alignSelf={"center"}
+                      padding={1}
+                    >
+                      <span className="black">列を表示</span>
+                      <select
+                        value={selectedValue}
+                        onChange={handleChangeRowsPerPage}
+                      >
+                        defaultValue={jsonData[0].label}
+                        {jsonData.map((option) => (
+                          <option key={option.value} value={option.label}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                      <Grid></Grid>
+                    </Grid>
+                  </Grid>
+                  <Grid xs={3}>
+                    {!isLoading && getPageInfo(data)}
+                  </Grid>
                 </Grid>
+                <Grid className="p6red_bg_right"></Grid>
+
               </Grid>
-              <Grid xs={3}>
-              {!isLoading && getPageInfo(data)}
-              </Grid>
-               </Grid>
-              <Grid className="p6red_bg_right"></Grid>
-            
-            </Grid>
-          
-          </Grid>:<div></div>}
+
+            </Grid> : <div></div>}
           <Grid className="hr"></Grid>
           <Grid xs={12} className=" mail_magazine_list_header">
             <Grid xs={8}></Grid>
             <Grid xs={4}>
-              <Button onClick={()=>handleDownload()}> <img src={finalButton}></img></Button>
-             
+              <Button onClick={() => handleDownload()}> <img src={finalButton}></img></Button>
+
             </Grid>
           </Grid>
         </Grid>

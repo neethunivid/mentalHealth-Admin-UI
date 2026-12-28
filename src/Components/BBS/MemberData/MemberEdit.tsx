@@ -37,8 +37,6 @@ import { checkDate, formatDateArray1, getCurrentDate } from "../../Common/Date_c
 const MemberEdit = () => {
     let id: any
     let items: any
-    let prefLists: any
-    let jobLists: any
     useEffect(() => {
         getPref();
         getJob();
@@ -87,6 +85,24 @@ const MemberEdit = () => {
     const [prefList, setPrefList] = useState<any>([]);
     const [jobList, setJobList] = useState<any>([]);
     const memberData: any = useSelector((state: any) => state.memberData?.Memberdata_by_id);
+    useEffect(() => {
+        const savedOccupation = memberData?.occupation ?? apiMemberdata?.member?.job;
+        const occupationValue = jobList.find((item: any) =>
+            String(item.id) === String(savedOccupation) || String(item.name) === String(savedOccupation)
+        )?.name;
+        const prefectureValue = memberData?.prefecture ?? prefList.find((item: any) =>
+            String(item.id) === String(apiMemberdata?.member?.pref)
+        )?.name;
+
+        if (occupationValue !== undefined) {
+            Setoccupatvalue(occupationValue);
+            setValue("occupation", occupationValue);
+        }
+        if (prefectureValue !== undefined) {
+            Setprefvalue(prefectureValue);
+            setValue("prefecture", prefectureValue);
+        }
+    }, [apiMemberdata, jobList, memberData, prefList, setValue]);
     const getDate = () => {
         const year = apiMemberdata?.data[0]?.date[0];
         const month = String(apiMemberdata?.data[0]?.date[1]).padStart(2, '0');
@@ -160,20 +176,6 @@ const MemberEdit = () => {
         }
         setRemarkInitial(data?.member?.remarks_initial)
 
-        if (data?.member?.pref) {
-            prefLists.map((item: any) => {
-                if (item.id == data?.member?.pref) {
-                    Setprefvalue(item.name);
-                }
-            });
-        }
-        if (data?.member?.job) {
-            jobLists.map((item: any) => {
-                if (item.id == data?.member?.job) {
-                    Setoccupatvalue(item.name);
-                }
-            });
-        }
     }
     const onSubmit = async (data: any, event: any) => {
         if (!data.statement_title) {
@@ -225,7 +227,19 @@ const MemberEdit = () => {
             });
             return
         }
-        else if (data.password != data.password2) {
+        else if (!data.password) {
+            alert("パスワードを入力してください。");
+            setError("password", {
+                type: "required",
+            });
+            return
+        } else if (!data.password2) {
+            alert("パスワードを再入力してください。");
+            setError("password2", {
+                type: "required",
+            });
+            return
+        } else if (data.password != data.password2) {
             alert("パスワードが間違っています");
             setError("password2", {
                 type: "required",
@@ -263,6 +277,13 @@ const MemberEdit = () => {
             return;
 
         }
+        else if (!data.occupation) {
+            alert("職業を選択してください。");
+            setError("occupation", {
+                type: "required",
+            });
+            return
+        }
         else if (!data.post1) {
             alert("郵便番号を入力してください。");
             setError("post1", {
@@ -289,9 +310,9 @@ const MemberEdit = () => {
                 type: "required",
             });
             return
-        } else if (!data.address2) {
-            alert("Please review the value you provided for address2");
-            setError("address2", {
+        } else if (!data.prefecture) {
+            alert("都道府県を選択してください。");
+            setError("prefecture", {
                 type: "required",
             });
             return
@@ -371,6 +392,24 @@ const MemberEdit = () => {
         else if (data.usertype == false) {
             alert("状状況を選択してください");
             return
+        } else if (!data.howfound) {
+            alert("何で知ったかを入力してください。");
+            setError("howfound", {
+                type: "required",
+            });
+            return
+        } else if (!data.email_pc1 || !data.email_pc2) {
+            alert("メールアドレス1を入力してください。");
+            setError(!data.email_pc1 ? "email_pc1" : "email_pc2", {
+                type: "required",
+            });
+            return
+        } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(`${data.email_pc1}@${data.email_pc2}`)) {
+            alert("メールアドレス1を正しく入力してください。");
+            setError("email_pc1", {
+                type: "required",
+            });
+            return
         }
         else if (!data.email_pc1 && data.email_pc2) {
             alert("メールアドレス1を正しく入力してください");
@@ -437,7 +476,6 @@ const MemberEdit = () => {
         try {
             const apiData = await apiClient.post("api/members/prefList", {});
             if (apiData) {
-                prefLists = apiData.data.data
                 setPrefList(apiData.data.data)
             }
         } catch (error) {
@@ -450,7 +488,6 @@ const MemberEdit = () => {
         try {
             const apiData = await apiClient.post("api/members/job", {});
             if (apiData) {
-                jobLists = apiData.data.data
                 setJobList(apiData.data.data)
             }
         } catch (error) { }
@@ -656,6 +693,7 @@ const MemberEdit = () => {
                                 <Grid container >
                                     <Grid item xs={5}>
                                         <span className='black'>・性別</span>
+                                        <span className="red_font">*</span>
 
                                     </Grid>
                                     <Grid item xs={7}>
@@ -698,6 +736,7 @@ const MemberEdit = () => {
                                     defaultValue={memberData ? memberData.occupation : occupatvalue}
                                     textInput={true}
                                     select1={false}
+                                    options={jobList}
                                 />
                                 <Grid className="hr"></Grid>
                                 <EditInputField
@@ -773,6 +812,7 @@ const MemberEdit = () => {
                                 />
                                 <Grid className="hr"></Grid>
                                 <EditInputField
+                                    span={true}
                                     firstrowHeading="・勤め先・学校"
                                     name="workplace"
                                     defaultValue={memberData ? memberData.workplace : apiMemberdata?.member?.workplace}
