@@ -1322,6 +1322,7 @@ const UserWithdrawn = () => {
                                     </Grid>
                                 ) : null}
                             </> :
+                            Array.isArray(data?.data) && data.data.length === 0 &&
                             <div className="mrg_top">
                                 <Grid className="middle_table">
                                     <Typography className="red_font"><b>新しい会員が見つかりませんでした。</b></Typography>
