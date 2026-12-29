@@ -129,7 +129,7 @@ const UserWithdrawn = () => {
 
     try {
       req = {
-        status: 3,
+        status: 4,
         withdrawList: false
       };
       dispatch(fetchData("user_withdrawn", "api/members/memberlistsearch", req));
