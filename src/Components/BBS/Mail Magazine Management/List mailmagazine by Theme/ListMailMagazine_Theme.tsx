@@ -14,7 +14,7 @@ import editbtn from "../../../../assets/images/btn_edit2_new.gif";
 
 import apiClient from "../../../../API/API-client";
 import ListMailMagThemeHeader from "./componets/ListMailMagThemeHeader";
-import { formatDateTimeArray } from "../../../Common/Date_conversion";
+import { formatUtcDateTimeArray } from "../../../Common/Date_conversion";
 const ListMailMagazine_Theme = () => {
   const navigate = useNavigate();
   let req: any;
@@ -90,7 +90,7 @@ const ListMailMagazine_Theme = () => {
           return "送信済み";
         } else {
           if (params.row.sendOutTime) {
-            const formattedDate = formatDateTimeArray(params.row.sendOutTime);
+            const formattedDate = formatUtcDateTimeArray(params.row.sendOutTime);
             return formattedDate;
           }
         }
