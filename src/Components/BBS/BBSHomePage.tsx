@@ -51,7 +51,7 @@ const handleClick = () => {
                         <Box className='text_black_list'>
                             <a href="/underreview" id="underreview">A.入会待ち（審査中）のユーザー  </a><br />
                             <a href="/pendingreview" id="pendingreview" >B.審査保留中のユーザー </a><br />
-                            <a href="/userwithdrawn" id="userwithdrawn">C.中止者（利用停止中）のユーザー </a><br />
+                            <a href="/usersuspended" id="usersuspended">C.中止者（利用停止中）のユーザー </a><br />
                             <a href="/bbshistory" id="bbshistory">D.退会者の履歴 </a>
                         </Box>
                         <Box className="flexrow">

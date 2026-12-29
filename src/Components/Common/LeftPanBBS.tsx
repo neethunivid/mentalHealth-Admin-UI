@@ -60,7 +60,7 @@ const LeftPanBBS: React.FC = () => {
                             B.審査保留中のユーザー
                         </Link>
                         <br />
-                        <Link href='/userwithdrawn' className={isLocationActive('/userwithdrawn') ? 'active_link' : 'link'}>
+                        <Link href='/usersuspended' className={isLocationActive('/usersuspended') ? 'active_link' : 'link'}>
                             C.中止者（利用停止中）のユーザー
                         </Link>
                         <br />

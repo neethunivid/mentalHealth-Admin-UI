@@ -16,7 +16,7 @@ import occupation from "../MemberData/MemberRegComp/RegOccupation";
 import prefecture from "../MemberData/MemberRegComp/Prefeture";
 import { useNavigate } from "react-router-dom";
 
-const UserWithdrawn = () => {
+const UserSuspended = () => {
   const {
     register,
     handleSubmit,
@@ -513,7 +513,7 @@ const UserWithdrawn = () => {
                       <Grid xs={3} className='mglft'><label className='black'>管理</label></Grid>
                       <Grid xs={9} className='mglft'><label className='black'>（例）</label></Grid>
                     </Grid>
-                    <form name="userwithdrawn" id="formwithdraw" onSubmit={handleSubmit(onSubmit)}>
+                    <form name="usersuspended" id="formsuspended" onSubmit={handleSubmit(onSubmit)}>
                       <Grid container className="middle_table" padding={2}>
                         {/* <div>{itemData?.member?.memberno}</div> */}
                         <Grid item xs={6}>
@@ -1122,4 +1122,4 @@ const UserWithdrawn = () => {
   );
 };
 
-export default UserWithdrawn;
+export default UserSuspended;
