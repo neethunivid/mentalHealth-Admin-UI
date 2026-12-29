@@ -38,7 +38,7 @@ import MemberEdit from "./Components/BBS/MemberData/MemberEdit";
 import MemberEditPreview from "./Components/BBS/MemberData/MemberEditPreview";
 import Remarksawait_review from './Components/BBS/Member monitor management/RemarksawaitReview';
 import Remarkspending_review from './Components/BBS/Member monitor management/Remarkspending';
-import UserWithdrawn from "./Components/BBS/MembershipManage/Userwithdrawn";
+import UserSuspended from "./Components/BBS/MembershipManage/UserSuspended";
 import SearchDeleteMailmembersbbs from "./Components/BBS/Mail Magazine Management/SearchdeleteMembersbbs";
 import SearchDeleteMailmembersgeneral from "./Components/BBS/Mail Magazine Management/SearchdeletemailMembersgeneral";
 import NGword from "./Components/BBS/Member monitor management/NgWord";
@@ -215,7 +215,7 @@ const HeaderRoutes: React.FC = () => {
         <Route path="/membereditpreview" element={< MemberEditPreview />} />
         <Route path="/listmailmagazinebbs" element={<ListMailMagazineBBS />} />
         <Route path="/sendmailtobbs" element={<SendEmailToMemberBBS />} />
-        <Route path="/userwithdrawn" element={<UserWithdrawn />} />
+        <Route path="/usersuspended" element={<UserSuspended />} />
         <Route path="/searchmailmemberbbs" element={<SearchDeleteMailmembersbbs />} />
         <Route path="/searchmailmembergeneral" element={<SearchDeleteMailmembersgeneral />} />
         <Route path="/ngword" element={<NGword />} />
