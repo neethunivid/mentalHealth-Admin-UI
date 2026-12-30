@@ -58,6 +58,7 @@ const RegPostInp = ({
                   {...field}
                   type="text"
                   className="bdr_text_small_1"
+                  style={{ width: "80px" }}
                   ref={(el) => {
                     inputRef.current = el;
                     field.ref(el);
@@ -80,6 +81,7 @@ const RegPostInp = ({
                   {...field}
                   type="text"
                   className="bdr_text_small_1"
+                  style={{ width: "80px" }}
                   //   {...register("post2")}
                   ref={(el) => {
                     inputRef1.current = el;

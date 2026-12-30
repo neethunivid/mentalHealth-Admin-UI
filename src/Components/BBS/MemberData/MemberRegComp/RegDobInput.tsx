@@ -74,6 +74,7 @@ const RegDobInput = ({
                     {...field}
                     type="text"
                     className="bdr_text_small_1"
+                    style={!isDob ? { width: "75px" } : undefined}
                     ref={(el) => {
                       inputRef.current = el;
                       field.ref(el);
@@ -97,6 +98,7 @@ const RegDobInput = ({
                     {...field}
                     type="text"
                     className="bdr_text_small_1"
+                    style={!isDob ? { width: "75px" } : undefined}
                     ref={(el) => {
                       inputRef1.current = el;
                       field.ref(el);
@@ -118,6 +120,7 @@ const RegDobInput = ({
                     {...field}
                     type="text"
                     className="bdr_text_small_1"
+                    style={!isDob ? { width: "75px" } : undefined}
                     ref={(el) => {
                       inputRef2.current = el;
                       field.ref(el);
