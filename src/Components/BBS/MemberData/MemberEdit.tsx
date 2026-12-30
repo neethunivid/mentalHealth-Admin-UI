@@ -958,7 +958,7 @@ const MemberEdit = () => {
                                                     </Grid>
                                                     <Grid item xs={4}>
                                                         <input {...field} type="checkbox" id="user_type3" value="3" checked={field.value === "3"} onChange={() => field.onChange("3")} />
-                                                        <label htmlFor="user_type3" className="verdana">D. 退会</label>
+                                                        <label htmlFor="user_type3" className="verdana">C. 退会</label>
                                                     </Grid>
                                                 </>
                                             )}

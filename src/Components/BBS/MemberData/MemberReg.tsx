@@ -49,7 +49,7 @@ const MemberReg: React.FC = () => {
 
   //this is membeData get from redux state
   const memberData: any = useSelector((state: any) => state.memberData);
-  
+
   useEffect(() => {
     if (!memberData?.memberReg?.MemberReg_usertype) {
       setSelectedCheckbox(memberData?.memberReg?.MemberReg_usertype);
@@ -61,14 +61,14 @@ const MemberReg: React.FC = () => {
 
   //function calls when submit form
   const onSubmit = async (data: any) => {
-    
-    onSubmitForm(data,setError,navigate,dispatch);   
+
+    onSubmitForm(data, setError, navigate, dispatch);
   };
 
   const handleCheckboxChange = (event: any) => {
-    
+
     setSelectedCheckbox(event.target.value);
-    setValue('MemberReg_usertype',event.target.value);
+    setValue('MemberReg_usertype', event.target.value);
   };
 
   //function to check memberId already exist
@@ -326,8 +326,8 @@ const MemberReg: React.FC = () => {
               />
               <Grid className="hr"></Grid>
               <RegEmailImput
-              error1={errors.MemberReg_email_mob1}
-              error2={errors.MemberReg_email_mob2}
+                error1={errors.MemberReg_email_mob1}
+                error2={errors.MemberReg_email_mob2}
                 control={control}
                 firstrowHeading="メールアドレス2"
                 defaultValue={memberData?.memberReg?.MemberReg_email_mob1}
@@ -421,40 +421,40 @@ const MemberReg: React.FC = () => {
                 />
                 <Grid container item xs={12}>
                   <Grid item xs={4} className="content-row">
-                  <MemberRegCheckbox
-                    name="MemberReg_usertype"
-                    control={control}
-                    defaultValue={ memberData?.memberReg?.MemberReg_usertype}
-                    id={'user_type3'}
-                    selectedValue={selectedCheckbox}
-                    value={"1"}
-                    onChange={handleCheckboxChange}
+                    <MemberRegCheckbox
+                      name="MemberReg_usertype"
+                      control={control}
+                      defaultValue={memberData?.memberReg?.MemberReg_usertype}
+                      id={'user_type3'}
+                      selectedValue={selectedCheckbox}
+                      value={"1"}
+                      onChange={handleCheckboxChange}
                     />
                     <label className="verdana">A. 参加中</label>
                   </Grid>
                   <Grid item xs={4}>
-                  <MemberRegCheckbox
-                    name="MemberReg_usertype"
-                    control={control}
-                    defaultValue={ memberData?.memberReg?.MemberReg_usertype}
-                    id={'user_type2'}
-                    selectedValue={selectedCheckbox}
-                    value={"2"}
-                    onChange={handleCheckboxChange}
+                    <MemberRegCheckbox
+                      name="MemberReg_usertype"
+                      control={control}
+                      defaultValue={memberData?.memberReg?.MemberReg_usertype}
+                      id={'user_type2'}
+                      selectedValue={selectedCheckbox}
+                      value={"2"}
+                      onChange={handleCheckboxChange}
                     />
                     <label className="verdana">B. 利用中止</label>
                   </Grid>
                   <Grid item xs={4}>
                     <MemberRegCheckbox
-                    name="MemberReg_usertype"
-                    control={control}
-                    defaultValue={ memberData?.memberReg?.MemberReg_usertype}
-                    id={'user_type3'}
-                    selectedValue={selectedCheckbox}
-                    value={"3"}
-                    onChange={handleCheckboxChange}
+                      name="MemberReg_usertype"
+                      control={control}
+                      defaultValue={memberData?.memberReg?.MemberReg_usertype}
+                      id={'user_type3'}
+                      selectedValue={selectedCheckbox}
+                      value={"3"}
+                      onChange={handleCheckboxChange}
                     />
-                    <label className="verdana">D. 退会</label>
+                    <label className="verdana">C. 退会</label>
                   </Grid>
                 </Grid>
                 <Grid className="hr"></Grid>
@@ -467,10 +467,10 @@ const MemberReg: React.FC = () => {
                       <Grid xs={3}></Grid>
                       <Grid item xs={3}>
                         <MemberRegInput
-                        control={control}
-                        defaultValue={memberData?.memberReg?.MemberReg_change_date}
-                        className="bdr_text_medium"
-                        name="MemberReg_change_date"
+                          control={control}
+                          defaultValue={memberData?.memberReg?.MemberReg_change_date}
+                          className="bdr_text_medium"
+                          name="MemberReg_change_date"
                         />
                       </Grid>
                       <Grid item xs={6}>
@@ -486,10 +486,10 @@ const MemberReg: React.FC = () => {
                   </Grid>
                   <Grid item xs={8}>
                     <MemberRegInput
-                    className='bdr_text'
-                    control={control}
-                    name="MemberReg_change_cause"
-                    defaultValue={ memberData?.memberReg?.MemberReg_change_cause}
+                      className='bdr_text'
+                      control={control}
+                      name="MemberReg_change_cause"
+                      defaultValue={memberData?.memberReg?.MemberReg_change_cause}
                     />
                   </Grid>
                 </Grid>
