@@ -876,6 +876,7 @@ const UserPendingReview = () => {
                                                         type="text"
                                                         id="statement_title"
                                                         className="bdr_text2"
+                                                        style={{ width: "100%" }}
                                                         {...register("statement_title")}
                                                         value={itemData?.remarks[0]?.title}
                                                         onChange={(e) =>
@@ -894,6 +895,7 @@ const UserPendingReview = () => {
                                                         rows={11}
                                                         cols={40}
                                                         className="text_area"
+                                                        style={{ width: "100%" }}
                                                         {...register("statement_text")}
                                                         value={itemData?.remarks[0]?.text}
                                                         onChange={(e) =>
@@ -904,14 +906,33 @@ const UserPendingReview = () => {
                                                         }
                                                     ></textarea>
                                                 </Grid>
-                                                <Grid container>
-                                                    <Grid item xs={4}>
-                                                        <span className="black">・タイプ区分</span>
+                                                {/* タイプ区分セクション */}
+                                                <Grid
+                                                    style={{
+                                                        width: "85%",
+                                                        border: "1px solid #ccc",
+                                                        borderRadius: "4px",
+                                                        marginBottom: "10px",
+                                                        overflow: "hidden",
+                                                    }}
+                                                >
+                                                    <Grid
+                                                        container
+                                                        alignItems="center"
+                                                        style={{
+                                                            backgroundColor: "#f3f3f3",
+                                                            padding: "6px 10px",
+                                                            borderBottom: "1px solid #ddd",
+                                                        }}
+                                                    >
+                                                        <Grid item xs={4}>
+                                                            <span className="black" style={{ fontWeight: "bold" }}>・タイプ区分</span>
+                                                        </Grid>
+                                                        <Grid item xs={8}>
+                                                            <span className="black">（チエックして下さい）</span>
+                                                        </Grid>
                                                     </Grid>
-                                                    <Grid item xs={8}>
-                                                        <span className="black">（チエックして下さい）</span>
-                                                    </Grid>
-                                                </Grid>
+                                                    <Grid style={{ padding: "8px 10px" }}>
 
                                                 <Grid container item xs={12}>
                                                     <Grid item xs={7} flexDirection={"row"}>
@@ -1041,6 +1062,11 @@ const UserPendingReview = () => {
                                                         <input
                                                             type="text"
                                                             className="bdr_text_small"
+                                                            style={{
+                                                                width: "160px",
+                                                                height: "26px",
+                                                                ...(errors.addition1 ? { border: "1px solid red", outline: "none" } : {}),
+                                                            }}
                                                             {...register("addition1")}
                                                             value={itemData?.remarks[0]?.addition1}
                                                             onChange={(e) =>
@@ -1083,6 +1109,8 @@ const UserPendingReview = () => {
                                                             }
                                                         />
                                                     </Grid>
+                                                </Grid>
+                                                </Grid>
                                                 </Grid>
 
                                                 <Grid container item xs={12}>

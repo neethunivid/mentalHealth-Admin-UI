@@ -892,16 +892,34 @@ const MemberEdit = () => {
                                         name1="statement_title"
                                         name2="statement_text"
                                     />
-                                    <Grid container>
-                                        <Grid item xs={4}>
-                                            <span className="black">・タイプ区分</span>
-                                            <span className="red_font">*</span>
+                                    {/* タイプ区分セクション */}
+                                    <Grid
+                                        style={{
+                                            width: "85%",
+                                            border: "1px solid #ccc",
+                                            borderRadius: "4px",
+                                            marginBottom: "10px",
+                                            overflow: "hidden",
+                                        }}
+                                    >
+                                        <Grid
+                                            container
+                                            alignItems="center"
+                                            style={{
+                                                backgroundColor: "#f3f3f3",
+                                                padding: "6px 10px",
+                                                borderBottom: "1px solid #ddd",
+                                            }}
+                                        >
+                                            <Grid item xs={4}>
+                                                <span className="black" style={{ fontWeight: "bold" }}>・タイプ区分</span>
+                                                <span className="red_font">*</span>
+                                            </Grid>
+                                            <Grid item xs={8}>
+                                                <span className="black">（チエックして下さい）</span>
+                                            </Grid>
                                         </Grid>
-                                        <Grid item xs={8}>
-                                            <span className="black">（チエックして下さい）</span>
-                                        </Grid>
-                                    </Grid>
-                                    <Grid className="hr"></Grid>
+                                        <Grid style={{ padding: "8px 10px" }}>
                                     <EditCheckBox
                                         defaultValue={memberData ? memberData.checkboxGroup : apiMemberdata?.remarks[0]?.normal == 1 ? true : false}
                                         control={control}
@@ -925,88 +943,159 @@ const MemberEdit = () => {
                                             <label className="black">（入力欄） </label>
                                         </Grid>
                                     </Grid>
-                                    <Grid className="hr"></Grid>
-                                    <RegInpRight
-                                        error={errors.join_date}
-                                        firstrowHeading=" .入会日"
-                                        firstrowHeading1="（例：2008.05.01）"
-                                        defaultValue={memberData ? memberData.join_date : joindate}
-                                        control={control}
-                                        name="join_date"
-                                    />
-                                    <Grid className="hr"></Grid>
-                                    <RegInpRight
-                                        control={control}
-                                        firstrowHeading="・状況"
-                                        firstrowHeading1="（チエックして下さい）"
-                                    />
-                                    <Grid className="hr"></Grid>
-                                    <Grid container item xs={12}>
-                                        <Controller
-                                            control={control}
-                                            name="usertype"
-                                            defaultValue={memberData?.usertype?.[0] ?? "1"}
-                                            render={({ field }) => (
-                                                <>
-                                                    <Grid item xs={4} className="content-row">
-                                                        <input {...field} type="checkbox" id="user_type1" value="1" checked={field.value === "1"} onChange={() => field.onChange("1")} />
-                                                        <label htmlFor="user_type1" className="verdana">A .参加中</label>
-                                                    </Grid>
-                                                    <Grid item xs={4}>
-                                                        <input {...field} type="checkbox" id="user_type2" value="2" checked={field.value === "2"} onChange={() => field.onChange("2")} />
-                                                        <label htmlFor="user_type2" className="verdana">B .利用中止</label>
-                                                    </Grid>
-                                                    <Grid item xs={4}>
-                                                        <input {...field} type="checkbox" id="user_type3" value="3" checked={field.value === "3"} onChange={() => field.onChange("3")} />
-                                                        <label htmlFor="user_type3" className="verdana">C. 退会</label>
-                                                    </Grid>
-                                                </>
-                                            )}
-                                        />
+                                        </Grid>
                                     </Grid>
                                     <Grid className="hr"></Grid>
-
-                                    <Grid container item xs={12}>
-                                        <Grid item xs={3}>
-                                            <label className="black">・変更日 </label>
+                                    {/* 状況セクション */}
+                                    <Grid
+                                        style={{
+                                            width: "85%",
+                                            border: "1px solid #ccc",
+                                            borderRadius: "4px",
+                                            marginBottom: "10px",
+                                            overflow: "hidden",
+                                        }}
+                                    >
+                                        <Grid
+                                            container
+                                            alignItems="center"
+                                            style={{
+                                                backgroundColor: "#f3f3f3",
+                                                padding: "6px 10px",
+                                                borderBottom: "1px solid #ddd",
+                                            }}
+                                        >
+                                            <Grid item xs={4}>
+                                                <span className="black" style={{ fontWeight: "bold" }}>・状況</span>
+                                                <span className="red_font">*</span>
+                                            </Grid>
+                                            <Grid item xs={8}>
+                                                <span className="black">（チエックして下さい）</span>
+                                            </Grid>
                                         </Grid>
-                                        <Grid item xs={8}>
-                                            <Grid item xs={12} className="content-row">
-                                                <Grid xs={3}></Grid>
+                                        <Grid container item xs={12} style={{ padding: "8px 10px" }}>
+                                            <Controller
+                                                control={control}
+                                                name="usertype"
+                                                defaultValue={memberData?.usertype?.[0] ?? "1"}
+                                                render={({ field }) => (
+                                                    <>
+                                                        <Grid item xs={4} className="content-row">
+                                                            <input {...field} type="checkbox" id="user_type1" value="1" checked={field.value === "1"} onChange={() => field.onChange("1")} />
+                                                            <label htmlFor="user_type1" className="verdana">A .参加中</label>
+                                                        </Grid>
+                                                        <Grid item xs={4} className="content-row">
+                                                            <input {...field} type="checkbox" id="user_type2" value="2" checked={field.value === "2"} onChange={() => field.onChange("2")} />
+                                                            <label htmlFor="user_type2" className="verdana">B .利用中止</label>
+                                                        </Grid>
+                                                        <Grid item xs={4} className="content-row">
+                                                            <input {...field} type="checkbox" id="user_type3" value="3" checked={field.value === "3"} onChange={() => field.onChange("3")} />
+                                                            <label htmlFor="user_type3" className="verdana">C. 退会</label>
+                                                        </Grid>
+                                                    </>
+                                                )}
+                                            />
+                                        </Grid>
+                                    </Grid>
+
+                                    {/* 入会日・変更日・理由セクション */}
+                                    <Grid
+                                        style={{
+                                            width: "100%",
+                                            border: "1px solid #ccc",
+                                            borderRadius: "4px",
+                                            marginBottom: "10px",
+                                            overflow: "hidden",
+                                        }}
+                                    >
+                                        <Grid
+                                            container
+                                            alignItems="center"
+                                            style={{
+                                                backgroundColor: "#f3f3f3",
+                                                padding: "6px 10px",
+                                                borderBottom: "1px solid #ddd",
+                                            }}
+                                        >
+                                            <span className="black" style={{ fontWeight: "bold" }}>・入会日 / 変更日 / 理由</span>
+                                        </Grid>
+                                        <Grid style={{ padding: "8px 10px" }}>
+                                            <Grid container item xs={12} alignItems="center" style={{ marginBottom: "8px" }}>
                                                 <Grid item xs={3}>
+                                                    <span className="black">・入会日</span>
+                                                    <span className="red_font">*</span>
+                                                </Grid>
+                                                <Grid item xs={4}>
                                                     <input
                                                         type="text"
-                                                        className=" bdr_text_medium"
+                                                        className="bdr_text_medium"
+                                                        {...register("join_date")}
+                                                        defaultValue={memberData ? memberData.join_date : joindate}
+                                                    />
+                                                </Grid>
+                                                <Grid item xs={5}>
+                                                    <span className="black">（例：2008.05.01）</span>
+                                                </Grid>
+                                            </Grid>
+
+                                            <Grid container item xs={12} alignItems="center" style={{ marginBottom: "8px" }}>
+                                                <Grid item xs={3}>
+                                                    <span className="black">・変更日</span>
+                                                </Grid>
+                                                <Grid item xs={4}>
+                                                    <input
+                                                        type="text"
+                                                        className="bdr_text_medium"
                                                         {...register("change_date")}
                                                         defaultValue={memberData ? memberData?.change_date : changedate}
                                                     />
                                                 </Grid>
-                                                <Grid item xs={6}>
+                                                <Grid item xs={5}>
                                                     <span className="black">（例：2008.05.01）</span>
+                                                </Grid>
+                                            </Grid>
+
+                                            <Grid container item xs={12} alignItems="center">
+                                                <Grid item xs={3}>
+                                                    <span className="black">・理由</span>
+                                                </Grid>
+                                                <Grid item xs={9}>
+                                                    <input
+                                                        type="text"
+                                                        className="bdr_text2"
+                                                        style={{ width: "100%" }}
+                                                        {...register("changeCause")}
+                                                        defaultValue={memberData ? memberData.changeCause : apiMemberdata?.member?.changeCause}
+                                                    />
                                                 </Grid>
                                             </Grid>
                                         </Grid>
                                     </Grid>
-                                    <Grid className="hr"></Grid>
-                                    <Grid container item xs={12}>
-                                        <Grid item xs={4}>
-                                            <span className="black">・理由</span>
-                                        </Grid>
-                                        <Grid item xs={8}>
-                                            <input
-                                                type="text"
-                                                className="bdr_text"
-                                                {...register("changeCause")}
-                                                defaultValue={memberData ? memberData.changeCause : apiMemberdata?.member?.changeCause}
-                                            />
-                                        </Grid>
                                     </Grid>
                                     <Grid className="hr"></Grid>
-                                    <Grid container item xs={12}>
-                                        <Grid item xs={12}>
-                                            <span className="black">・アイコン</span>
+                                    {/* アイコンセクション */}
+                                    <Grid
+                                        style={{
+                                            width: "100%",
+                                            border: "1px solid #ccc",
+                                            borderRadius: "4px",
+                                            marginBottom: "10px",
+                                            overflow: "hidden",
+                                        }}
+                                    >
+                                        <Grid
+                                            container
+                                            alignItems="center"
+                                            style={{
+                                                backgroundColor: "#f3f3f3",
+                                                padding: "6px 10px",
+                                                borderBottom: "1px solid #ddd",
+                                            }}
+                                        >
+                                            <span className="black" style={{ fontWeight: "bold" }}>・アイコン</span>
                                             <span className="black"> （発言投稿時に使用）</span>
                                         </Grid>
+                                        <Grid container item xs={12} style={{ padding: "8px 10px" }}>
                                         <Controller
                                             control={control}
                                             name="icon"
@@ -1042,10 +1131,10 @@ const MemberEdit = () => {
                                                 </RadioGroup>
                                             )}
                                         />
+                                        </Grid>
                                     </Grid>
                                 </Grid>
                             </Grid>
-                        </Grid>
                         <Grid className="hr"></Grid>
                         <Grid item xs={12}>
                             <Grid container display={"flex"} justifyContent={"center"}>
