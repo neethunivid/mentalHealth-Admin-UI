@@ -6,6 +6,9 @@ import "../MemberData/member.scss";
 import { useForm, Controller } from "react-hook-form";
 import submit from "../../../assets/images/page_ten_btn_left.gif";
 import reset1 from "../../../assets/images/page_ten_btn.gif";
+import calendericon from "../../../assets/images/icon_calender.gif";
+import ReactDatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 import RegAddHeader from "./MemberRegComp/RegAddHeader";
 import RegInputField from "./MemberRegComp/RegInputField";
 import RegDobInput from "./MemberRegComp/RegDobInput";
@@ -39,6 +42,11 @@ const MemberReg: React.FC = () => {
   const dispatch = useDispatch();
 
   const [memberIdChecks, setMemberIdChecks] = useState<boolean>(false);
+  const joinDatePickerRef = useRef<any>(null);
+
+  const handleJoinDateCalendarClick = () => {
+    joinDatePickerRef.current?.setOpen(true);
+  };
 
   //function to reset form fields
   const handleReset = () => {
@@ -370,102 +378,194 @@ const MemberReg: React.FC = () => {
                   name1="MemberReg_statement_title"
                   name2="MemberReg_statement_text"
                 />
-                <Grid container>
-                  <Grid item xs={4}>
-                    <span className="black">・タイプ区分</span>
-                    <span className="red_font">*</span>
+                {/* タイプ区分セクション */}
+                <Grid
+                  style={{
+                    border: "1px solid #ccc",
+                    borderRadius: "4px",
+                    marginBottom: "10px",
+                    overflow: "hidden",
+                  }}
+                >
+                  <Grid
+                    container
+                    alignItems="center"
+                    style={{
+                      backgroundColor: "#f3f3f3",
+                      padding: "6px 10px",
+                      borderBottom: "1px solid #ddd",
+                    }}
+                  >
+                    <Grid item xs={4}>
+                      <span className="black" style={{ fontWeight: "bold" }}>・タイプ区分</span>
+                      <span className="red_font">*</span>
+                    </Grid>
+                    <Grid item xs={8}>
+                      <span className="black">（チエックして下さい）</span>
+                    </Grid>
                   </Grid>
-                  <Grid item xs={8}>
-                    <span className="black">（チエックして下さい）</span>
+                  <Grid style={{ padding: "8px 10px" }}>
+                    <RegCheckBox
+                      error1={errors.MemberReg_checkboxGroup5Title}
+                      error2={errors.MemberReg_checkboxGroup6Title}
+                      defaultValue={memberData?.memberReg?.MemberReg_checkboxGroup}
+                      control={control}
+                      defaultValue1={memberData?.memberReg?.MemberReg_checkboxGroup1}
+                      defaultValue2={memberData?.memberReg?.MemberReg_checkboxGroup2}
+                      defaultValue3={memberData?.memberReg?.MemberReg_checkboxGroup3}
+                      defaultValue4={memberData?.memberReg?.MemberReg_checkboxGroup4}
+                      defaultValue5={memberData?.memberReg?.MemberReg_checkboxGroup5}
+                      defaultValue6={memberData?.memberReg?.MemberReg_checkboxGroup6}
+                      defaultTitle1={memberData?.memberReg?.MemberReg_checkboxGroup5Title}
+                      defaultTitle2={memberData?.memberReg?.MemberReg_checkboxGroup6Title}
+                    />
+                    <Grid container item xs={12} style={{ marginTop: "4px" }}>
+                      <Grid item xs={2}></Grid>
+                      <Grid item xs={5} className="content-row">
+                        <label className="black">（入力欄）</label>
+                      </Grid>
+                      <Grid item xs={5} className="content-row">
+                        <label className="black">（入力欄）</label>
+                      </Grid>
+                    </Grid>
                   </Grid>
                 </Grid>
-                <Grid className="hr"></Grid>
-                <RegCheckBox
-                  error1={errors.MemberReg_checkboxGroup5Title}
-                  error2={errors.MemberReg_checkboxGroup6Title}
-                  defaultValue={memberData?.memberReg?.MemberReg_checkboxGroup}
-                  control={control}
-                  defaultValue1={memberData?.memberReg?.MemberReg_checkboxGroup1}
-                  defaultValue2={memberData?.memberReg?.MemberReg_checkboxGroup2}
-                  defaultValue3={memberData?.memberReg?.MemberReg_checkboxGroup3}
-                  defaultValue4={memberData?.memberReg?.MemberReg_checkboxGroup4}
-                  defaultValue5={memberData?.memberReg?.MemberReg_checkboxGroup5}
-                  defaultValue6={memberData?.memberReg?.MemberReg_checkboxGroup6}
-                  defaultTitle1={memberData?.memberReg?.MemberReg_checkboxGroup5Title}
-                  defaultTitle2={memberData?.memberReg?.MemberReg_checkboxGroup6Title}
-                />
-                <Grid className="hr"></Grid>
-                <Grid container item xs={12}>
-                  <Grid xs={2}></Grid>
-                  <Grid item xs={6} className="content-row">
-                    <label className="black">（入力欄） </label>
+
+                {/* 状況セクション */}
+                <Grid
+                  style={{
+                    border: "1px solid #ccc",
+                    borderRadius: "4px",
+                    marginBottom: "10px",
+                    overflow: "hidden",
+                  }}
+                >
+                  <Grid
+                    container
+                    alignItems="center"
+                    style={{
+                      backgroundColor: "#f3f3f3",
+                      padding: "6px 10px",
+                      borderBottom: "1px solid #ddd",
+                    }}
+                  >
+                    <Grid item xs={4}>
+                      <span className="black" style={{ fontWeight: "bold" }}>・状況</span>
+                      <span className="red_font">*</span>
+                    </Grid>
+                    <Grid item xs={8}>
+                      <span className="black">（チエックして下さい）</span>
+                    </Grid>
                   </Grid>
-                  <Grid item xs={4} className="content-row">
-                    <label className="black">（入力欄） </label>
-                  </Grid>
-                </Grid>
-                <Grid className="hr"></Grid>
-                <RegInpRight
-                  error={errors.MemberReg_join_date}
-                  firstrowHeading=" .入会日"
-                  firstrowHeading1="（例：2008-05-01）"
-                  defaultValue={memberData?.memberReg?.MemberReg_join_date}
-                  control={control}
-                  name="MemberReg_join_date"
-                />
-                <Grid className="hr"></Grid>
-                <RegInpRight
-                  control={control}
-                  firstrowHeading="・状況"
-                  firstrowHeading1="（チエックして下さい）"
-                />
-                <Grid container item xs={12}>
-                  <Grid item xs={4} className="content-row">
-                    <MemberRegCheckbox
-                      name="MemberReg_usertype"
-                      control={control}
-                      defaultValue={memberData?.memberReg?.MemberReg_usertype}
-                      id={'user_type3'}
-                      selectedValue={selectedCheckbox}
-                      value={"1"}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label className="verdana">A. 参加中</label>
-                  </Grid>
-                  <Grid item xs={4}>
-                    <MemberRegCheckbox
-                      name="MemberReg_usertype"
-                      control={control}
-                      defaultValue={memberData?.memberReg?.MemberReg_usertype}
-                      id={'user_type2'}
-                      selectedValue={selectedCheckbox}
-                      value={"2"}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label className="verdana">B. 利用中止</label>
-                  </Grid>
-                  <Grid item xs={4}>
-                    <MemberRegCheckbox
-                      name="MemberReg_usertype"
-                      control={control}
-                      defaultValue={memberData?.memberReg?.MemberReg_usertype}
-                      id={'user_type3'}
-                      selectedValue={selectedCheckbox}
-                      value={"3"}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label className="verdana">C. 退会</label>
+                  <Grid container item xs={12} style={{ padding: "8px 10px" }}>
+                    <Grid item xs={4} className="content-row">
+                      <MemberRegCheckbox
+                        name="MemberReg_usertype"
+                        control={control}
+                        defaultValue={memberData?.memberReg?.MemberReg_usertype}
+                        id={'user_type3'}
+                        selectedValue={selectedCheckbox}
+                        value={"1"}
+                        onChange={handleCheckboxChange}
+                      />
+                      <label className="verdana">A. 参加中</label>
+                    </Grid>
+                    <Grid item xs={4} className="content-row">
+                      <MemberRegCheckbox
+                        name="MemberReg_usertype"
+                        control={control}
+                        defaultValue={memberData?.memberReg?.MemberReg_usertype}
+                        id={'user_type2'}
+                        selectedValue={selectedCheckbox}
+                        value={"2"}
+                        onChange={handleCheckboxChange}
+                      />
+                      <label className="verdana">B. 利用中止</label>
+                    </Grid>
+                    <Grid item xs={4} className="content-row">
+                      <MemberRegCheckbox
+                        name="MemberReg_usertype"
+                        control={control}
+                        defaultValue={memberData?.memberReg?.MemberReg_usertype}
+                        id={'user_type3'}
+                        selectedValue={selectedCheckbox}
+                        value={"3"}
+                        onChange={handleCheckboxChange}
+                      />
+                      <label className="verdana">C. 退会</label>
+                    </Grid>
                   </Grid>
                 </Grid>
-                <Grid className="hr"></Grid>
-                <Grid container item xs={12}>
-                  <Grid item xs={3}>
-                    <label className="black">・変更日 </label>
+
+                {/* 入会日・変更日・理由セクション */}
+                <Grid
+                  style={{
+                    border: "1px solid #ccc",
+                    borderRadius: "4px",
+                    marginBottom: "10px",
+                    overflow: "hidden",
+                  }}
+                >
+                  <Grid
+                    container
+                    alignItems="center"
+                    style={{
+                      backgroundColor: "#f3f3f3",
+                      padding: "6px 10px",
+                      borderBottom: "1px solid #ddd",
+                    }}
+                  >
+                    <span className="black" style={{ fontWeight: "bold" }}>・入会日 / 変更日 / 理由</span>
                   </Grid>
-                  <Grid item xs={8}>
-                    <Grid item xs={12} className="content-row">
-                      <Grid xs={3}></Grid>
+                  <Grid style={{ padding: "8px 10px" }}>
+                    <Grid container item xs={12} alignItems="center" style={{ marginBottom: "8px" }}>
                       <Grid item xs={3}>
+                        <span className="black">・入会日</span>
+                        <span className="red_font">*</span>
+                      </Grid>
+                      <Grid item xs={9} className="content-row" style={{ alignItems: "center", gap: "6px" }}>
+                        <Controller
+                          control={control}
+                          name="MemberReg_join_date"
+                          defaultValue={memberData?.memberReg?.MemberReg_join_date || ""}
+                          render={({ field }) => (
+                            <ReactDatePicker
+                              {...field}
+                              ref={joinDatePickerRef}
+                              className="bdr_text"
+                              customInput={<input style={{ width: "120px" }} />}
+                              selected={field.value ? new Date(field.value) : null}
+                              onChange={(date: Date | null) => {
+                                if (date) {
+                                  const formatted = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+                                  field.onChange(formatted);
+                                } else {
+                                  field.onChange("");
+                                }
+                              }}
+                              dateFormat="yyyy-MM-dd"
+                              placeholderText="YYYY-MM-DD"
+                            />
+                          )}
+                        />
+                        <img
+                          className="bg_white"
+                          src={calendericon}
+                          alt="calendar"
+                          width={14}
+                          height={14}
+                          style={{ cursor: "pointer" }}
+                          onClick={handleJoinDateCalendarClick}
+                        />
+                        <span className="black">（例：2008-05-01）</span>
+                      </Grid>
+                    </Grid>
+
+                    <Grid container item xs={12} alignItems="center" style={{ marginBottom: "8px" }}>
+                      <Grid item xs={3}>
+                        <span className="black">・変更日</span>
+                      </Grid>
+                      <Grid item xs={4}>
                         <MemberRegInput
                           control={control}
                           defaultValue={memberData?.memberReg?.MemberReg_change_date}
@@ -473,24 +573,24 @@ const MemberReg: React.FC = () => {
                           name="MemberReg_change_date"
                         />
                       </Grid>
-                      <Grid item xs={6}>
+                      <Grid item xs={5}>
                         <span className="black">（例：2008-05-01）</span>
                       </Grid>
                     </Grid>
-                  </Grid>
-                </Grid>
-                <Grid className="hr"></Grid>
-                <Grid container item xs={12}>
-                  <Grid item xs={4}>
-                    <span className="black">・理由</span>
-                  </Grid>
-                  <Grid item xs={8}>
-                    <MemberRegInput
-                      className='bdr_text'
-                      control={control}
-                      name="MemberReg_change_cause"
-                      defaultValue={memberData?.memberReg?.MemberReg_change_cause}
-                    />
+
+                    <Grid container item xs={12} alignItems="center">
+                      <Grid item xs={3}>
+                        <span className="black">・理由</span>
+                      </Grid>
+                      <Grid item xs={9}>
+                        <MemberRegInput
+                          className="bdr_text2"
+                          control={control}
+                          name="MemberReg_change_cause"
+                          defaultValue={memberData?.memberReg?.MemberReg_change_cause}
+                        />
+                      </Grid>
+                    </Grid>
                   </Grid>
                 </Grid>
               </Grid>

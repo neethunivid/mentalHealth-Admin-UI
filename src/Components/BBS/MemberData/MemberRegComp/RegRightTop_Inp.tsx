@@ -24,13 +24,13 @@ const RegRightTop_Inp = ({
   defaultValue2,
 }: LayoutProps) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const inputRef1 = useRef< HTMLTextAreaElement>(null);
-    useEffect(() => {
+  const inputRef1 = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
     if (error1 && inputRef.current) {
       inputRef.current?.focus();
     }
     if (error2 && inputRef1.current) {
-        inputRef1.current?.focus();
+      inputRef1.current?.focus();
     }
   }, [error1, error2]);
   return (
@@ -48,11 +48,12 @@ const RegRightTop_Inp = ({
                 type="text"
                 id="statement_title"
                 className="bdr_text2"
+                style={{ width: "90%" }}
                 ref={(el) => {
                   inputRef.current = el;
                   field.ref(el);
                 }}
-                //   {...register("statement_title",{required:true})}
+              //   {...register("statement_title",{required:true})}
               />
             </>
           )}
@@ -76,8 +77,9 @@ const RegRightTop_Inp = ({
                 rows={11}
                 cols={40}
                 className="text_area"
+                style={{ width: "90%" }}
                 ref={inputRef1}
-                //   {...register("statement_text",{required:true})}
+              //   {...register("statement_text",{required:true})}
               ></textarea>
             </>
           )}

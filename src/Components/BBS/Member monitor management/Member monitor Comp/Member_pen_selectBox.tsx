@@ -22,6 +22,7 @@ const Member_pen_selectBox = ({control,defaultValue,label,isHr,name}:any) => {
       render={({ field }) => (
         <select
         {...field}
+        style={{ minWidth: "70px", height: "24px" }}
         >
             {isHr==true?    options.map((option) => (
             <option  
