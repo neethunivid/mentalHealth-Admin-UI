@@ -35,7 +35,7 @@ const RegSelectBox = ({ control, name, defaultValue }: LayoutProps) => {
                   {...field}
                   type="checkbox"
                   value="1"
-                //   checked={selectedCheckboxes==1}
+                  //   checked={selectedCheckboxes==1}
                   onChange={handleCheckboxChange}
                 />
               </>
@@ -79,7 +79,7 @@ const RegSelectBox = ({ control, name, defaultValue }: LayoutProps) => {
               </>
             )}
           />
-          <label className="verdana">D. 退会</label>
+          <label className="verdana">C. 退会</label>
         </Grid>
       </Grid>
     </div>
