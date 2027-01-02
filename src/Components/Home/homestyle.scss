@@ -1,8 +1,10 @@
-.logoutlink{
-     display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
-    }
+.logoutlink {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  font-size: 14px;
+}
+
 #contenttop {
   padding: 3px 0 3px 10px;
   color: #4779cf;
@@ -12,14 +14,16 @@
   border: 1px solid #cccccc;
   background: #bbd4ef url(../../assets/images/title1.gif) repeat-x;
 }
+
 .content {
   position: relative;
   border: 1px solid #cccccc;
-  
+
 }
-.gridcontent{
-   padding: 5px;
-    height:113px;
-    width:145px;
+
+.gridcontent {
+  padding: 5px;
+  height: 113px;
+  width: 145px;
 
 }

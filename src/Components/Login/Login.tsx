@@ -37,7 +37,7 @@ const Login: React.FC = () => {
                 if (apiData.data.data === 'Invalid credentials') {
                     setMessage("管理者ログイン: ログイン情報が正しくありません");
                 } else {
-                    sessionStorage.setItem('memberId',apiData.data.data.user.memberId);
+                    sessionStorage.setItem('memberId', apiData.data.data.user.memberId);
                     ApiClient.setToken(apiData.data.data.token);
                     navigate('/home');
                 }
@@ -57,46 +57,131 @@ const Login: React.FC = () => {
     }
 
     return (
-        <Grid container className='grid-container'>
-            <Grid item xs={12} sm={6} md={4}>
+        <Box
+            sx={{
+                minHeight: '100vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: '#f5f6f8',
+                padding: 2,
+            }}
+        >
+            <Box
+                sx={{
+                    width: '100%',
+                    maxWidth: 380,
+                    backgroundColor: '#ffffff',
+                    borderRadius: '8px',
+                    border: '1px solid #e0e0e0',
+                    boxShadow: '0 2px 12px rgba(0, 0, 0, 0.06)',
+                    padding: '32px 28px',
+                }}
+            >
                 <form onSubmit={handleSubmit(onSubmit)}>
-                    {!message ?
-                        <Box className="label-item">
-                            <h1 id="label-item" >管理者ログイン</h1>
-                        </Box> : null}
-                    {message ? (<Box>
-                        <h1 id="message" >{message}</h1>
-                    </Box>) : null}
-                    <Grid container spacing={2}>
-                        <Grid item xs={12} className="grid-item">
-                            <Grid item xs={3}>
-                                <Typography >ユーザーID</Typography>
-                            </Grid>
-                            <Grid item xs={9}>
-                                <input type="text" size={25}
-                                    {...register("username")} />
-                            </Grid>
-                        </Grid>
-                    </Grid>
-                    <Grid item xs={12} className="grid-item">
-                        <Grid item xs={3}>
-                            <Typography >パスワード：</Typography>
-                        </Grid>
-                        <Grid item xs={9}>
-                            <input type="password" size={25}  {...register("password")} />
-                        </Grid>
-                    </Grid>
-                    <Grid item xs={12} className="grid-item">
-                        <Grid item xs={3}>
-                        </Grid>
-                        <Grid item xs={9}>
-                            <input type="submit" name="Sub2" value="ログイン" />
-                        </Grid>
-                    </Grid>
+                    <Typography
+                        variant="h6"
+                        sx={{
+                            fontWeight: 600,
+                            textAlign: 'center',
+                            marginBottom: '20px',
+                            color: '#222',
+                        }}
+                    >
+                        管理者ログイン
+                    </Typography>
 
+                    {message ? (
+                        <Box
+                            sx={{
+                                backgroundColor: '#fdecea',
+                                color: '#b71c1c',
+                                border: '1px solid #f5c6cb',
+                                borderRadius: '4px',
+                                padding: '8px 12px',
+                                fontSize: '13px',
+                                marginBottom: '16px',
+                                textAlign: 'center',
+                            }}
+                        >
+                            {message}
+                        </Box>
+                    ) : null}
+
+                    <Box sx={{ marginBottom: '16px' }}>
+                        <Typography
+                            component="label"
+                            sx={{
+                                display: 'block',
+                                fontSize: '13px',
+                                fontWeight: 500,
+                                color: '#444',
+                                marginBottom: '6px',
+                            }}
+                        >
+                            ユーザーID
+                        </Typography>
+                        <input
+                            type="text"
+                            {...register("username")}
+                            style={{
+                                width: '100%',
+                                padding: '10px 12px',
+                                fontSize: '14px',
+                                border: '1px solid #ccc',
+                                borderRadius: '4px',
+                                boxSizing: 'border-box',
+                            }}
+                        />
+                    </Box>
+
+                    <Box sx={{ marginBottom: '22px' }}>
+                        <Typography
+                            component="label"
+                            sx={{
+                                display: 'block',
+                                fontSize: '13px',
+                                fontWeight: 500,
+                                color: '#444',
+                                marginBottom: '6px',
+                            }}
+                        >
+                            パスワード
+                        </Typography>
+                        <input
+                            type="password"
+                            {...register("password")}
+                            style={{
+                                width: '100%',
+                                padding: '10px 12px',
+                                fontSize: '14px',
+                                border: '1px solid #ccc',
+                                borderRadius: '4px',
+                                boxSizing: 'border-box',
+                            }}
+                        />
+                    </Box>
+
+                    <button
+                        type="submit"
+                        name="Sub2"
+                        style={{
+                            width: '100%',
+                            padding: '10px 16px',
+                            fontSize: '14px',
+                            fontWeight: 600,
+                            color: '#ffffff',
+                            backgroundColor: '#1976d2',
+                            border: 'none',
+                            borderRadius: '4px',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        ログイン
+                    </button>
                 </form>
-            </Grid>
-        </Grid>
+            </Box>
+        </Box>
     )
 }
 
