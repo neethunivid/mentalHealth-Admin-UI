@@ -934,195 +934,214 @@ const UserPendingReview = () => {
                                                     </Grid>
                                                     <Grid style={{ padding: "8px 10px" }}>
 
-                                                <Grid container item xs={12}>
-                                                    <Grid item xs={7} flexDirection={"row"}>
-                                                        <input
-                                                            type="checkbox"
-                                                            {...register("normal")}
-                                                            checked={normalChecked}
-                                                            onClick={() => {
-                                                                setNormalChecked(true);
-                                                                setAnxietyChecked(false);
-                                                                setBlackMailChecked(false);
-                                                                setOtherChecked(false);
-                                                                setGrowingupChecked(false);
-                                                                setadd1Checked(false);
-                                                                setadd2Checked(false);
-                                                            }}
-                                                        />
+                                                        <Grid container item xs={12}>
+                                                            <Grid item xs={7} flexDirection={"row"}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    {...register("normal")}
+                                                                    checked={normalChecked}
+                                                                    onClick={() => {
+                                                                        setNormalChecked(true);
+                                                                        setAnxietyChecked(false);
+                                                                        setBlackMailChecked(false);
+                                                                        setOtherChecked(false);
+                                                                        setGrowingupChecked(false);
+                                                                        setadd1Checked(false);
+                                                                        setadd2Checked(false);
+                                                                    }}
+                                                                />
 
-                                                        <label className="verdana">
-                                                            A.普通神経症
-                                                        </label>
-                                                    </Grid>
-                                                    <Grid item xs={5}>
-                                                        <input
-                                                            type="checkbox"
-                                                            {...register("other")}
-                                                            checked={otherChecked}
-                                                            id="other"
-                                                            onClick={() => {
-                                                                setNormalChecked(false);
-                                                                setAnxietyChecked(false);
-                                                                setBlackMailChecked(false);
-                                                                setOtherChecked(true);
-                                                                setGrowingupChecked(false);
-                                                                setadd1Checked(false);
-                                                                setadd2Checked(false);
-                                                            }}
-                                                        />
-                                                        <label className="verdana">
-                                                            D. うつ他の部屋
-                                                        </label>
-                                                    </Grid>
-                                                </Grid>
-                                                <Grid container item xs={12}>
-                                                    <Grid item xs={7} flexDirection={"row"}>
-                                                        <input
-                                                            type="checkbox"
-                                                            {...register("anxiety")}
-                                                            checked={anxietyChecked}
-                                                            onClick={() => {
-                                                                setNormalChecked(false);
-                                                                setAnxietyChecked(true);
-                                                                setBlackMailChecked(false);
-                                                                setOtherChecked(false);
-                                                                setGrowingupChecked(false);
-                                                                setadd1Checked(false);
-                                                                setadd2Checked(false);
-                                                            }}
-                                                        />
-                                                        <label className="verdana">
-                                                            B.不安神経症
-                                                        </label>
-                                                    </Grid>
-                                                    <Grid item xs={5}>
-                                                        <input
-                                                            type="checkbox"
-                                                            {...register("growingup")}
-                                                            checked={growingupChecked}
-                                                            id="growingup"
-                                                            onClick={() => {
-                                                                setNormalChecked(false);
-                                                                setAnxietyChecked(false);
-                                                                setBlackMailChecked(false);
-                                                                setOtherChecked(false);
-                                                                setGrowingupChecked(true);
-                                                                setadd1Checked(false);
-                                                                setadd2Checked(false);
-                                                            }}
-                                                        />
+                                                                <label className="verdana">
+                                                                    A.普通神経症
+                                                                </label>
+                                                            </Grid>
+                                                            <Grid item xs={5}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    {...register("other")}
+                                                                    checked={otherChecked}
+                                                                    id="other"
+                                                                    onClick={() => {
+                                                                        setNormalChecked(false);
+                                                                        setAnxietyChecked(false);
+                                                                        setBlackMailChecked(false);
+                                                                        setOtherChecked(true);
+                                                                        setGrowingupChecked(false);
+                                                                        setadd1Checked(false);
+                                                                        setadd2Checked(false);
+                                                                    }}
+                                                                />
+                                                                <label className="verdana">
+                                                                    D. うつ他の部屋
+                                                                </label>
+                                                            </Grid>
+                                                        </Grid>
+                                                        <Grid container item xs={12}>
+                                                            <Grid item xs={7} flexDirection={"row"}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    {...register("anxiety")}
+                                                                    checked={anxietyChecked}
+                                                                    onClick={() => {
+                                                                        setNormalChecked(false);
+                                                                        setAnxietyChecked(true);
+                                                                        setBlackMailChecked(false);
+                                                                        setOtherChecked(false);
+                                                                        setGrowingupChecked(false);
+                                                                        setadd1Checked(false);
+                                                                        setadd2Checked(false);
+                                                                    }}
+                                                                />
+                                                                <label className="verdana">
+                                                                    B.不安神経症
+                                                                </label>
+                                                            </Grid>
+                                                            <Grid item xs={5}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    {...register("growingup")}
+                                                                    checked={growingupChecked}
+                                                                    id="growingup"
+                                                                    onClick={() => {
+                                                                        setNormalChecked(false);
+                                                                        setAnxietyChecked(false);
+                                                                        setBlackMailChecked(false);
+                                                                        setOtherChecked(false);
+                                                                        setGrowingupChecked(true);
+                                                                        setadd1Checked(false);
+                                                                        setadd2Checked(false);
+                                                                    }}
+                                                                />
 
-                                                        <label className="verdana">
-                                                            E.成長の部屋
-                                                        </label>
-                                                    </Grid>
-                                                </Grid>
-                                                <Grid container item xs={12}>
+                                                                <label className="verdana">
+                                                                    E.成長の部屋
+                                                                </label>
+                                                            </Grid>
+                                                        </Grid>
+                                                        <Grid container item xs={12}>
 
-                                                    <Grid item xs={7} flexDirection={"row"}>
-                                                        <input
-                                                            type="checkbox"
-                                                            {...register("blackmail")}
-                                                            checked={blackmailChecked}
-                                                            id="blackmail"
-                                                            onClick={() => {
-                                                                setNormalChecked(false);
-                                                                setAnxietyChecked(false);
-                                                                setBlackMailChecked(true);
-                                                                setOtherChecked(false);
-                                                                setGrowingupChecked(false);
-                                                                setadd1Checked(false);
-                                                                setadd2Checked(false);
-                                                            }}
-                                                        />
-                                                        <span className="verdana">
-                                                            {" "}
-                                                            C.強迫神経症
-                                                        </span>
-                                                    </Grid>
+                                                            <Grid item xs={7} flexDirection={"row"}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    {...register("blackmail")}
+                                                                    checked={blackmailChecked}
+                                                                    id="blackmail"
+                                                                    onClick={() => {
+                                                                        setNormalChecked(false);
+                                                                        setAnxietyChecked(false);
+                                                                        setBlackMailChecked(true);
+                                                                        setOtherChecked(false);
+                                                                        setGrowingupChecked(false);
+                                                                        setadd1Checked(false);
+                                                                        setadd2Checked(false);
+                                                                    }}
+                                                                />
+                                                                <span className="verdana">
+                                                                    {" "}
+                                                                    C.強迫神経症
+                                                                </span>
+                                                            </Grid>
 
-                                                    <Grid item xs={5}>
-                                                        <input
-                                                            type="checkbox"
-                                                            {...register("isChk_add1")}
-                                                            checked={ischeckadd1Checked}
-                                                            id="isChk_add1"
-                                                            onClick={() => {
-                                                                setNormalChecked(false);
-                                                                setAnxietyChecked(false);
-                                                                setBlackMailChecked(false);
-                                                                setOtherChecked(false);
-                                                                setGrowingupChecked(false);
-                                                                setadd1Checked(true);
-                                                                setadd2Checked(false);
-                                                            }}
-                                                        />
-                                                        <label className="verdana"> F.日記</label>
-                                                        <input
-                                                            type="text"
-                                                            className="bdr_text_small"
-                                                            style={{
-                                                                width: "160px",
-                                                                height: "26px",
-                                                                ...(errors.addition1 ? { border: "1px solid red", outline: "none" } : {}),
-                                                            }}
-                                                            {...register("addition1")}
-                                                            value={itemData?.remarks[0]?.addition1}
-                                                            onChange={(e) =>
-                                                                setItemData((prevData: any) => ({
-                                                                    ...prevData,
-                                                                    remarks: [{ ...prevData.remarks[0], addition1: e.target.value }],
-                                                                }))
-                                                            }
-                                                        />
+                                                            <Grid item xs={5}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    {...register("isChk_add1")}
+                                                                    checked={ischeckadd1Checked}
+                                                                    id="isChk_add1"
+                                                                    onClick={() => {
+                                                                        setNormalChecked(false);
+                                                                        setAnxietyChecked(false);
+                                                                        setBlackMailChecked(false);
+                                                                        setOtherChecked(false);
+                                                                        setGrowingupChecked(false);
+                                                                        setadd1Checked(true);
+                                                                        setadd2Checked(false);
+                                                                    }}
+                                                                />
+                                                                <label className="verdana"> F.日記</label>
+                                                                <input
+                                                                    type="text"
+                                                                    className="bdr_text_small"
+                                                                    style={{
+                                                                        width: "160px",
+                                                                        height: "26px",
+                                                                        ...(errors.addition1 ? { border: "1px solid red", outline: "none" } : {}),
+                                                                    }}
+                                                                    {...register("addition1")}
+                                                                    value={itemData?.remarks[0]?.addition1}
+                                                                    onChange={(e) =>
+                                                                        setItemData((prevData: any) => ({
+                                                                            ...prevData,
+                                                                            remarks: [{ ...prevData.remarks[0], addition1: e.target.value }],
+                                                                        }))
+                                                                    }
+                                                                />
+                                                            </Grid>
+                                                        </Grid>
+                                                        <Grid container item xs={12}>
+                                                            <Grid item xs={7} flexDirection={"row"}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    {...register("isChk_add2")}
+                                                                    checked={ischeckadd2Checked}
+                                                                    id="isChk_add2"
+                                                                    onClick={() => {
+                                                                        setNormalChecked(false);
+                                                                        setAnxietyChecked(false);
+                                                                        setBlackMailChecked(false);
+                                                                        setOtherChecked(false);
+                                                                        setGrowingupChecked(false);
+                                                                        setadd1Checked(false);
+                                                                        setadd2Checked(true);
+                                                                    }}
+                                                                />
+                                                                <label className="verdana"> G.新規２</label>
+                                                                <input
+                                                                    type="text"
+                                                                    className="bdr_text_small"
+                                                                    {...register("addition2")}
+                                                                    value={itemData?.remarks[0]?.addition2}
+                                                                    onChange={(e) =>
+                                                                        setItemData((prevData: any) => ({
+                                                                            ...prevData,
+                                                                            remarks: [{ ...prevData.remarks[0], addition2: e.target.value }],
+                                                                        }))
+                                                                    }
+                                                                />
+                                                            </Grid>
+                                                        </Grid>
                                                     </Grid>
-                                                </Grid>
-                                                <Grid container item xs={12}>
-                                                    <Grid item xs={7} flexDirection={"row"}>
-                                                        <input
-                                                            type="checkbox"
-                                                            {...register("isChk_add2")}
-                                                            checked={ischeckadd2Checked}
-                                                            id="isChk_add2"
-                                                            onClick={() => {
-                                                                setNormalChecked(false);
-                                                                setAnxietyChecked(false);
-                                                                setBlackMailChecked(false);
-                                                                setOtherChecked(false);
-                                                                setGrowingupChecked(false);
-                                                                setadd1Checked(false);
-                                                                setadd2Checked(true);
-                                                            }}
-                                                        />
-                                                        <label className="verdana"> G.新規２</label>
-                                                        <input
-                                                            type="text"
-                                                            className="bdr_text_small"
-                                                            {...register("addition2")}
-                                                            value={itemData?.remarks[0]?.addition2}
-                                                            onChange={(e) =>
-                                                                setItemData((prevData: any) => ({
-                                                                    ...prevData,
-                                                                    remarks: [{ ...prevData.remarks[0], addition2: e.target.value }],
-                                                                }))
-                                                            }
-                                                        />
-                                                    </Grid>
-                                                </Grid>
-                                                </Grid>
                                                 </Grid>
 
-                                                <Grid container item xs={12}>
-                                                    <Grid item xs={4} flexDirection={"row"}>
-                                                        <label className="black">入会日 </label>
+                                                {/* 入会日セクション */}
+                                                <Grid
+                                                    style={{
+                                                        width: "100%",
+                                                        border: "1px solid #ccc",
+                                                        borderRadius: "4px",
+                                                        marginBottom: "10px",
+                                                        overflow: "hidden",
+                                                    }}
+                                                >
+                                                    <Grid
+                                                        container
+                                                        alignItems="center"
+                                                        style={{
+                                                            backgroundColor: "#f3f3f3",
+                                                            padding: "6px 10px",
+                                                            borderBottom: "1px solid #ddd",
+                                                        }}
+                                                    >
+                                                        <span className="black" style={{ fontWeight: "bold" }}>・入会日</span>
                                                     </Grid>
-                                                    <Grid item xs={8}>
-                                                        <input type="text" className=" bdr_text_medium" value={joindate}
-                                                            {...register("join_date")}
-                                                            onChange={(e) => setJoindate(e.target.value)}
-                                                        />
-                                                        <span className="black">（例：2008.5.1）</span>
+                                                    <Grid container item xs={12} alignItems="center" style={{ padding: "8px 10px" }}>
+                                                        <Grid item xs={12}>
+                                                            <input type="text" className=" bdr_text_medium" value={joindate}
+                                                                {...register("join_date")}
+                                                                onChange={(e) => setJoindate(e.target.value)}
+                                                            />
+                                                            <span className="black">（例：2008.5.1）</span>
+                                                        </Grid>
                                                     </Grid>
                                                 </Grid>
                                             </Grid>

@@ -27,6 +27,7 @@ import LeftPanBBS from "../../Common/LeftPanBBS";
 import { onSubmitForm } from "./MemberRegComp/MemberReg_submit";
 import MemberRegInput from "./MemberRegComp/MemberRegInput";
 import MemberRegCheckbox from "./MemberRegComp/MemberRegCheckbox";
+import { Padding } from "@mui/icons-material";
 const MemberReg: React.FC = () => {
   const navigate = useNavigate();
   const {
@@ -396,11 +397,9 @@ const MemberReg: React.FC = () => {
                       borderBottom: "1px solid #ddd",
                     }}
                   >
-                    <Grid item xs={4}>
+                    <Grid item xs={12}>
                       <span className="black" style={{ fontWeight: "bold" }}>・タイプ区分</span>
-                      <span className="red_font">*</span>
-                    </Grid>
-                    <Grid item xs={8}>
+                      <span className="red_font" style={{ marginLeft: '3px', fontSize: '19px' }}>*</span>
                       <span className="black">（チエックして下さい）</span>
                     </Grid>
                   </Grid>
@@ -449,11 +448,9 @@ const MemberReg: React.FC = () => {
                       borderBottom: "1px solid #ddd",
                     }}
                   >
-                    <Grid item xs={4}>
+                    <Grid item xs={12}>
                       <span className="black" style={{ fontWeight: "bold" }}>・状況</span>
-                      <span className="red_font">*</span>
-                    </Grid>
-                    <Grid item xs={8}>
+                      <span className="red_font" style={{ marginLeft: '3px', fontSize: '19px' }}>*</span>
                       <span className="black">（チエックして下さい）</span>
                     </Grid>
                   </Grid>

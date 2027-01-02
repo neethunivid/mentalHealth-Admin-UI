@@ -79,7 +79,7 @@
 
 .text_black_div {
     color: #000000;
-    font-size: 15px;
+    font-size: 16px;
     margin-left: 50px;
     font-weight: 400;
     text-align: left;
@@ -96,5 +96,5 @@
 }
 
 .itemcontainer {
-    margin-top: 5px;
+    margin-top: 9px;
 }

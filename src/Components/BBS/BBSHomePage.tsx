@@ -1,4 +1,4 @@
-import React,{useEffect} from "react";
+import React, { useEffect } from "react";
 import { Box, Grid, Typography } from "@mui/material";
 import menuimage from '../../assets/images/menu.gif'
 import { Link } from "react-router-dom";
@@ -7,21 +7,21 @@ import '../../assets/css/bbs_homepage.css'
 import { setMemberReg } from "../../Redux/actions";
 import { useDispatch } from "react-redux";
 const BBSHomePage = () => {
-    const dispatch=useDispatch();
+    const dispatch = useDispatch();
 
-const handleClick = () => {
-    dispatch(setMemberReg("memberReg", ''));
-  };
+    const handleClick = () => {
+        dispatch(setMemberReg("memberReg", ''));
+    };
 
-  function handleBBSClick() {
-    dispatch(setMemberReg('sendmailBBS',''));
-  }
-  function handleGeneralClick() {
-    dispatch(setMemberReg('sendmailgeneral',''));
-  }
-  function handleThemeClick() {
-    dispatch(setMemberReg('sendmailtheme',''));
-  }
+    function handleBBSClick() {
+        dispatch(setMemberReg('sendmailBBS', ''));
+    }
+    function handleGeneralClick() {
+        dispatch(setMemberReg('sendmailgeneral', ''));
+    }
+    function handleThemeClick() {
+        dispatch(setMemberReg('sendmailtheme', ''));
+    }
     return (
 
         <Grid container style={{ padding: 10 }}>
@@ -33,8 +33,8 @@ const handleClick = () => {
                             <Box className="blue_bg_left"></Box>
                             <Box className="blue_bg_midle">
                                 <Box className="flexrowcenter">
-                                    <span className="white">体験フォーラム＆メルマガ管理メニュー</span>
-                                    <img src={menuimage} width="67" height="44" />
+                                    <span className="white" style={{ fontWeight: 600, fontSize: '20px' }}>体験フォーラム＆メルマガ管理メニュー</span>
+                                    <img src={menuimage} width="70" height="44" />
                                 </Box>
                             </Box>
                             <Box className="blue_bg_right"></Box>

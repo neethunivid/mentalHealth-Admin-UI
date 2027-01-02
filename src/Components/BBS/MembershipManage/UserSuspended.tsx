@@ -875,6 +875,7 @@ const UserSuspended = () => {
                               rows={11}
                               cols={40}
                               className="text_area"
+                              style={{ width: "100%" }}
                               {...register("statement_text")}
                               value={itemData?.remarks[0]?.text}
                               onChange={(e) =>
@@ -885,14 +886,33 @@ const UserSuspended = () => {
                               }
                             ></textarea>
                           </Grid>
-                          <Grid container>
-                            <Grid item xs={4}>
-                              <span className="black">・タイプ区分</span>
+                          {/* タイプ区分セクション */}
+                          <Grid
+                            style={{
+                              width: "85%",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                              marginBottom: "10px",
+                              overflow: "hidden",
+                            }}
+                          >
+                            <Grid
+                              container
+                              alignItems="center"
+                              style={{
+                                backgroundColor: "#f3f3f3",
+                                padding: "6px 10px",
+                                borderBottom: "1px solid #ddd",
+                              }}
+                            >
+                              <Grid item xs={4}>
+                                <span className="black" style={{ fontWeight: "bold" }}>・タイプ区分</span>
+                              </Grid>
+                              <Grid item xs={8}>
+                                <span className="black">（チエックして下さい）</span>
+                              </Grid>
                             </Grid>
-                            <Grid item xs={8}>
-                              <span className="black">（チエックして下さい）</span>
-                            </Grid>
-                          </Grid>
+                            <Grid style={{ padding: "8px 10px" }}>
 
                           <Grid container item xs={12}>
                             <Grid item xs={7} flexDirection={"row"}>
@@ -1019,6 +1039,11 @@ const UserSuspended = () => {
                               <input
                                 type="text"
                                 className="bdr_text_small"
+                                style={{
+                                  width: "160px",
+                                  height: "26px",
+                                  ...(errors.addition1 ? { border: "1px solid red", outline: "none" } : {}),
+                                }}
                                 {...register("addition1")}
                                 value={itemData?.remarks[0]?.addition1}
                                 id='addition1'
@@ -1064,19 +1089,40 @@ const UserSuspended = () => {
                               />
                             </Grid>
                           </Grid>
+                          </Grid>
+                          </Grid>
 
-                          <Grid container item xs={12}>
-                            <Grid item xs={4} flexDirection={"row"}>
-                              <label className="black">入会日 </label>
+                          {/* 入会日セクション */}
+                          <Grid
+                            style={{
+                              width: "100%",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                              marginBottom: "10px",
+                              overflow: "hidden",
+                            }}
+                          >
+                            <Grid
+                              container
+                              alignItems="center"
+                              style={{
+                                backgroundColor: "#f3f3f3",
+                                padding: "6px 10px",
+                                borderBottom: "1px solid #ddd",
+                              }}
+                            >
+                              <span className="black" style={{ fontWeight: "bold" }}>・入会日</span>
                             </Grid>
-                            <Grid item xs={8}>
-                              <input type="text" className=" bdr_text_medium" value={joindate}
-                                {...register("join_date", { required: true })}
+                            <Grid container item xs={12} alignItems="center" style={{ padding: "8px 10px" }}>
+                              <Grid item xs={12}>
+                                <input type="text" className=" bdr_text_medium" value={joindate}
+                                  {...register("join_date", { required: true })}
 
                               />
                               <span className="black">（例：2008.5.1）</span>
                             </Grid>
                           </Grid>
+                        </Grid>
                         </Grid>
 
                       </Grid>
